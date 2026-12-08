@@ -133,21 +133,21 @@ export default function Home() {
         </section>
 
         <section
-          className="shell my-[clamp(22px,4vw,46px)] rounded-2xl border border-champagne/25 bg-night bg-[radial-gradient(circle,#efd3a53d_1px,transparent_1.5px),radial-gradient(ellipse_at_top,#664257,transparent_74%)] bg-size-[24px_24px,100%_100%] px-5 py-[clamp(24px,3.5vw,48px)] text-center text-on-dark"
+          className="shell my-[clamp(22px,4vw,46px)] rounded-2xl border border-line bg-surface bg-[radial-gradient(circle,#895d4626_1px,transparent_1.5px),radial-gradient(ellipse_at_top,#f4e2c9,transparent_74%)] bg-size-[24px_24px,100%_100%] px-5 py-[clamp(24px,3.5vw,48px)] text-center text-ink"
           id="contact"
           aria-labelledby="contact-title"
         >
           <h2 className="text-(length:--font-section-title)" id="contact-title">
-            Ready to <em className="text-champagne not-italic">start a project?</em>
+            Ready to <em className="text-accent not-italic">start a project?</em>
           </h2>
-          <p className="mx-auto mt-3 max-w-[55ch] leading-relaxed text-muted-on-dark">
+          <p className="mx-auto mt-3 max-w-[55ch] leading-relaxed text-muted">
             Tell us what you want to build, who will use it, and what you’d like it to achieve.
           </p>
           <div className="mx-auto mt-5 grid max-w-100 gap-2.5 min-[400px]:grid-cols-2">
-            <Link className="button primary min-h-11 focus-visible:outline-champagne" href="/contact#project-form">
+            <Link className="button primary min-h-11" href="/contact#project-form">
               Start a Project
             </Link>
-            <Link className="button secondary min-h-11 border-champagne/60 focus-visible:outline-champagne" href="/contact">
+            <Link className="button min-h-11 border-accent/45 bg-surface text-accent hover:border-accent hover:bg-paper" href="/contact">
               Contact Us
             </Link>
           </div>
