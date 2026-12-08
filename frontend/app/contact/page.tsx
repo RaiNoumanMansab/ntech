@@ -34,7 +34,7 @@ export default function ContactPage() {
             <Link href="/">Home</Link>
             <Link href="/contact" aria-current="page">Contact Us</Link>
           </nav>
-          <a className="button primary" href="#project-form">Start a project</a>
+          <a className="button primary" href="#project-form">START A PROJECT</a>
         </div>
       </header>
       <main className="contact-page">

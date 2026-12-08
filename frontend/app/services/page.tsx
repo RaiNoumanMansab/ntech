@@ -15,7 +15,7 @@ export default function ServicesPage() {
         <h1 className="services-page-title">Explore our services</h1>
         <ServiceCards items={services} heading="h2" />
         <div className="services-actions">
-          <Link className="button primary" href="/contact">Start a project <span aria-hidden="true">→</span></Link>
+          <Link className="button primary" href="/contact">START A PROJECT <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </main>

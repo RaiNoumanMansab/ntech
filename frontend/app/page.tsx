@@ -20,7 +20,7 @@ export default function Home() {
             <a href="#top" aria-current="page">Home</a>
             <Link href="/contact">Contact Us</Link>
           </nav>
-          <Link className="button primary" href="/contact">Start a project</Link>
+          <Link className="button primary" href="/contact">START A PROJECT</Link>
         </div>
       </header>
       <main>
@@ -31,7 +31,7 @@ export default function Home() {
               <p className="eyebrow eyebrow-raised">Software engineering & automation</p>
               <h1>Software built around <em>your business.</em></h1>
               <p>Custom software, business systems and AI automation built around how your team works.</p>
-              <div className="actions"><Link className="button primary" href="/contact">Start a project</Link><a className="button secondary" href="#platforms">View our work</a></div>
+              <div className="actions"><Link className="button primary" href="/contact">START A PROJECT</Link><a className="button secondary" href="#platforms">VIEW OUR WORK</a></div>
             </div>
             <HeroArt />
           </div>
