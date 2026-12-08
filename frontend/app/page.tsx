@@ -1,3 +1,4 @@
+import SiteHeader from "./site-header";
 import Image from "next/image";
 import Link from "next/link";
 import HeroArt from "./hero-art";
@@ -11,25 +12,14 @@ import TechShowcase from "./tech-showcase";
 export default function Home() {
   return (
     <>
-      <header className="site-header" id="top">
-        <div className="shell navigation">
-          <a className="site-logo" href="#top" aria-label="Soft Hill Technology home">
-            <Image src="/Soft%20Hill%20Technology%20Logo.png" alt="Soft Hill Technology" width={240} height={80} loading="eager" />
-          </a>
-          <nav aria-label="Main navigation">
-            <a href="#top" aria-current="page">Home</a>
-            <Link href="/contact">Contact Us</Link>
-          </nav>
-          <Link className="button primary" href="/contact">START A PROJECT</Link>
-        </div>
-      </header>
+      <SiteHeader page="home" />
       <main>
         <section className="hero">
           <HeroHover />
-          <div className="shell hero-layout">
+          <div className="shell hero-frame hero-layout">
             <div className="hero-copy">
-              <p className="eyebrow eyebrow-raised">Software engineering & automation</p>
-              <h1>Software built around <em>your business.</em></h1>
+              <p className="eyebrow eyebrow-raised">Software Engineering &amp; Automation</p>
+              <h1>Software Built Around <em>Your Business.</em></h1>
               <p>Custom software, business systems and AI automation built around how your team works.</p>
               <div className="actions"><Link className="button primary" href="/contact">START A PROJECT</Link><a className="button secondary" href="#platforms">VIEW OUR WORK</a></div>
             </div>
@@ -142,10 +132,25 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="shell contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Get started now</h2>
-          <p>Tell us what you want to build, who will use it, and what you’d like it to achieve.</p>
-          <Link className="button contact-button" href="/contact">Contact Us <span aria-hidden="true">→</span></Link>
+        <section
+          className="shell my-[clamp(22px,4vw,46px)] rounded-2xl border border-champagne/25 bg-night bg-[radial-gradient(circle,#efd3a53d_1px,transparent_1.5px),radial-gradient(ellipse_at_top,#664257,transparent_74%)] bg-size-[24px_24px,100%_100%] px-5 py-[clamp(24px,3.5vw,48px)] text-center text-on-dark"
+          id="contact"
+          aria-labelledby="contact-title"
+        >
+          <h2 className="text-(length:--font-section-title)" id="contact-title">
+            Ready to <em className="text-champagne not-italic">start a project?</em>
+          </h2>
+          <p className="mx-auto mt-3 max-w-[55ch] leading-relaxed text-muted-on-dark">
+            Tell us what you want to build, who will use it, and what you’d like it to achieve.
+          </p>
+          <div className="mx-auto mt-5 grid max-w-100 gap-2.5 min-[400px]:grid-cols-2">
+            <Link className="button primary min-h-11 focus-visible:outline-champagne" href="/contact#project-form">
+              Start a Project
+            </Link>
+            <Link className="button secondary min-h-11 border-champagne/60 focus-visible:outline-champagne" href="/contact">
+              Contact Us
+            </Link>
+          </div>
         </section>
       </main>
       <footer><div className="shell footer-layout"><nav aria-label="Footer navigation"><a href="#about">About</a><a href="#services">Solutions</a><Link href="/contact">Contact</Link></nav><a href="#top">Back to top ↑</a></div></footer>

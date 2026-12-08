@@ -10,10 +10,10 @@ export default async function Icon() {
   const source = `data:image/png;base64,${logo.toString("base64")}`;
 
   return new ImageResponse(
-    <div style={{ display: "flex", width: "100%", height: "100%", overflow: "hidden" }}>
+    <div tw="flex h-full w-full overflow-hidden">
       {/* ImageResponse needs the source image directly to render the emblem crop. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={source} alt="" width={348} height={116} style={{ position: "absolute", left: -74, top: -27 }} />
+      <img src={source} alt="" width={348} height={116} tw="absolute left-[-74px] top-[-27px]" />
     </div>,
     size,
   );
