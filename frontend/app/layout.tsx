@@ -14,9 +14,11 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "NTech | Software Design & Development",
-  icons: { icon: "/ntech.svg" },
-  description: "NTech builds custom software, web and mobile apps, business systems and integrations.",
+  title: {
+    default: "Soft Hill Technology | Software Design & Development",
+    template: "%s | Soft Hill Technology",
+  },
+  description: "Soft Hill Technology builds custom software, web and mobile apps, business systems and integrations.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

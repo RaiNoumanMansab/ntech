@@ -1,21 +1,21 @@
 import { siAngular, siCss, siDocker, siEslint, siGit, siHtml5, siJavascript, siNextdotjs, siNodedotjs, siNpm, siReact, siTailwindcss, siTypescript, siVuedotjs } from "simple-icons";
 
 const tools = [
-  [siNextdotjs, "#f7e9dd"],
-  [siReact, "#79d9ef"],
-  [siTypescript, "#82b7ef"],
-  [siTailwindcss, "#74dbe6"],
-  [siNodedotjs, "#a9d291"],
-  [siJavascript, "#f3d577"],
-  [siHtml5, "#f7a38c"],
-  [siCss, "#c3a5ef"],
-  [siGit, "#f89d83"],
-  [siNpm, "#f5919b"],
-  [siEslint, "#b5a3ef"],
-  [siDocker, "#79bcf3"],
-  [siAngular, "#ff8aab"],
-  [siReact, "#79d9ef", "React Native"],
-  [siVuedotjs, "#84d5af"],
+  [siNextdotjs, "#302031"],
+  [siReact, "#167b95"],
+  [siTypescript, "#2b6099"],
+  [siTailwindcss, "#168293"],
+  [siNodedotjs, "#487640"],
+  [siJavascript, "#8d5e0e"],
+  [siHtml5, "#ae4c36"],
+  [siCss, "#734ba0"],
+  [siGit, "#ba543c"],
+  [siNpm, "#a63f45"],
+  [siEslint, "#6450a2"],
+  [siDocker, "#236b9e"],
+  [siAngular, "#a92865"],
+  [siReact, "#167b95", "React Native"],
+  [siVuedotjs, "#267453"],
 ] as const;
 
 export default function TechShowcase() {
