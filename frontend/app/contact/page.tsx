@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siWhatsapp } from "simple-icons";
 import ContactForm from "./contact-form";
+import ContactArtwork from "./contact-artwork";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -37,14 +38,7 @@ export default function ContactPage() {
         </PageHero>
         <div className="contact-page">
           <ContactForm email={email} />
-          <aside className="contact-guide" aria-labelledby="contact-guide-title">
-            <h2 id="contact-guide-title">What to include</h2>
-            <dl>
-              <div><dt>Goal</dt><dd>The problem you want to solve and who it affects.</dd></div>
-              <div><dt>Existing systems</dt><dd>The tools or workflows the new software needs to fit.</dd></div>
-              <div><dt>Timeline</dt><dd>Your target launch date, if you have one.</dd></div>
-            </dl>
-          </aside>
+          <ContactArtwork />
           <dl className="contact-details" aria-label="Contact details">
             <div>
               <dt><span className="contact-detail-icon" aria-hidden="true">✉</span>Email</dt>

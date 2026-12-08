@@ -399,15 +399,6 @@
   .hero-frame .hero-copy > p:not(.eyebrow) { @apply mt-0; }
   .page-hero .button { @apply mt-4 min-h-11; }
   .page-hero a:focus-visible { @apply outline-champagne; }
-  .contact-guide { @apply self-center min-w-0; }
-  .contact-guide h2 { @apply m-0 text-ink [font-size:var(--font-item-title)]; }
-  .contact-guide dl { @apply m-[8px_0_0]; }
-  .contact-guide dl > div {
-    @apply grid grid-cols-[minmax(96px,.85fr)_minmax(0,1.5fr)] gap-2.5 items-baseline py-2;
-    @apply [border-bottom:1px_solid_#c9a9ad65];
-  }
-  .contact-guide dt { @apply text-accent [font-size:var(--font-label)] font-bold; }
-  .contact-guide dd { @apply m-0 text-muted [font-size:var(--font-label)] leading-[1.45]; }
   .contact-details {
     @apply col-span-full grid grid-cols-4 gap-3 m-[4px_0_0];
   }
@@ -456,11 +447,10 @@
   .project-copy { @apply border-[#cfb7aa] text-accent; }
   .project-copy:hover { @apply [background:var(--color-paper)]; }
   @media (prefers-reduced-motion: no-preference) {
-    .contact-page > :is(.project-form-panel, .contact-guide), .contact-details > div {
+    .contact-page > .project-form-panel, .contact-details > div {
       @apply animate-contact-enter;
     }
     .contact-page > .project-form-panel { @apply [animation-delay:65ms]; }
-    .contact-page > .contact-guide { @apply [animation-delay:105ms]; }
     .contact-details > div { @apply [animation-delay:150ms]; }
     .contact-details > div:nth-child(2) { @apply [animation-delay:215ms]; }
     .contact-details > div:nth-child(3) { @apply [animation-delay:280ms]; }
@@ -473,7 +463,6 @@
   @media (max-width: 820px) {
     .contact-page { @apply grid-cols-[1fr] gap-y-5.25; }
     .contact-details { @apply grid-cols-2; }
-    .contact-guide { @apply pbs-2; }
     .project-form-panel :is(input, select), .project-enquiry > button { @apply min-h-11; }
   }
   @media (max-width: 400px) {
@@ -517,7 +506,6 @@
     .actions { @apply justify-center gap-2 mt-4.25; }
     .actions > .button { @apply flex-[1_1_125px] max-w-46 px-3 min-h-11; }
     .product-top, .product-row { @apply gap-[5px_12px] flex-wrap; }
-    .contact-guide dl > div { @apply grid-cols-[1fr] gap-0.75; }
     .contact-details dt { @apply flex items-center gap-1.5 [font-size:var(--font-label)]; }
     .contact-detail-icon { @apply flex-[0_0_26px] w-6.5 h-6.5; }
   }
@@ -629,6 +617,9 @@
     }
   }
   @keyframes orbital-travel {
+    from {
+      offset-distance: 0%;
+    }
     to {
       offset-distance: 100%;
     }
