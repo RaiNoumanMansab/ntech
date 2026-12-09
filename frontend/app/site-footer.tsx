@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { siWhatsapp } from "simple-icons";
+import { siFacebook, siInstagram, siWhatsapp, siX } from "simple-icons";
 import Chevron from "./chevron";
 import { industryAnchor } from "./industry-catalog";
 import { serviceCatalog } from "./services/service-details";
@@ -26,28 +26,61 @@ const footerGroups = [
   },
 ];
 
+const socialIconClass = "button button-translucent size-8 min-h-0 p-0";
+
 export default function SiteFooter() {
   const email = process.env.NTECH_CONTACT_EMAIL?.trim();
   const phone = process.env.SOFT_HILL_CONTACT_PHONE?.trim();
   const address = process.env.SOFT_HILL_CONTACT_ADDRESS?.trim();
   const whatsapp = process.env.SOFT_HILL_WHATSAPP_NUMBER?.trim().replace(/[\s()+-]/g, "");
+  const socialLinks = [
+    { icon: siFacebook, label: "Facebook", url: process.env.SOFT_HILL_FACEBOOK_URL?.trim() },
+    { icon: siInstagram, label: "Instagram", url: process.env.SOFT_HILL_INSTAGRAM_URL?.trim() },
+    { icon: siWhatsapp, label: "WhatsApp", url: whatsapp && /^[1-9]\d{6,14}$/.test(whatsapp) ? `https://wa.me/${whatsapp}` : undefined },
+  ].filter(({ url }) => url?.startsWith("https://"));
+  const xUrl = process.env.SOFT_HILL_X_URL?.trim();
+  const xIcon = <svg className="size-4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siX.path} /></svg>;
+  const mailIcon = (
+    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
 
   return (
     <footer className="mt-auto border-t border-champagne/30 bg-night bg-[radial-gradient(ellipse_at_12%_0%,#4a3046,transparent_52%),linear-gradient(140deg,#251a29,#17101c)] text-muted-on-dark [&_a:focus-visible]:outline-champagne">
-      <div className="shell grid grid-cols-2 gap-x-4 gap-y-6 py-7 sm:gap-x-7 sm:py-10 min-[820px]:grid-cols-3 min-[1120px]:grid-cols-[1.15fr_.7fr_1fr_1fr_1fr]">
+      <div className="shell grid grid-cols-2 gap-x-4 gap-y-5 py-6 sm:gap-x-7 sm:py-8 min-[820px]:grid-cols-3 min-[1120px]:grid-cols-[1.15fr_.7fr_1fr_1fr_1fr]">
         <div className="col-span-full grid content-start justify-items-start gap-3 min-[820px]:col-span-1">
           <Link href="/" aria-label="Soft Hill Technology home" className="site-logo rounded-lg border border-champagne/60 bg-surface">
             <Image src="/Soft%20Hill%20Technology%20Logo.png" alt="Soft Hill Technology" width={240} height={80} />
           </Link>
+          <p className="max-w-[28ch] text-sm leading-relaxed">Custom software and AI automation for everyday business workflows.</p>
+          <ul className="flex flex-wrap gap-2" aria-label="Social media and email">
+            {socialLinks.map(({ icon, label, url }) => (
+              <li key={label}>
+                <a className={socialIconClass} href={url} aria-label={label}>
+                  <svg className="size-4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icon.path} /></svg>
+                </a>
+              </li>
+            ))}
+            <li>
+              {xUrl?.startsWith("https://") ? (
+                <a className={socialIconClass} href={xUrl} aria-label="X (Twitter)">{xIcon}</a>
+              ) : (
+                <span className={`${socialIconClass} cursor-default`} role="img" aria-label="X (Twitter)">{xIcon}</span>
+              )}
+            </li>
+            <li>
+              {email ? (
+                <a className={socialIconClass} href={`mailto:${email}`} aria-label="Email Soft Hill Technology">{mailIcon}</a>
+              ) : (
+                <span className={`${socialIconClass} cursor-default`} role="img" aria-label="Email">{mailIcon}</span>
+              )}
+            </li>
+          </ul>
           <address className="grid gap-2 text-sm leading-relaxed not-italic [&_a:hover]:text-champagne">
             {email && <a className="wrap-anywhere" href={`mailto:${email}`}>{email}</a>}
             {phone && <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>}
-            {whatsapp && /^[1-9]\d{6,14}$/.test(whatsapp) && (
-              <a className="inline-flex items-center gap-2" href={`https://wa.me/${whatsapp}`}>
-                <svg className="size-4 shrink-0 text-champagne" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siWhatsapp.path} /></svg>
-                WhatsApp
-              </a>
-            )}
             {address && <p>{address}</p>}
           </address>
         </div>
@@ -66,9 +99,11 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="bg-linear-to-b from-[#201524] to-[#120d17]">
-        <div className="shell flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3 text-sm">
+        <div className="shell flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2 text-sm">
           <span>© Soft Hill Technology</span>
-          <a className="inline-flex items-center gap-1.5 hover:text-champagne" href="#top">Back to top <Chevron direction="up" /></a>
+          <a className="inline-grid size-9 place-items-center rounded-lg border border-champagne/25 text-champagne hover:border-champagne hover:bg-champagne/10" href="#top" aria-label="Back to top">
+            <Chevron direction="up" />
+          </a>
         </div>
       </div>
     </footer>

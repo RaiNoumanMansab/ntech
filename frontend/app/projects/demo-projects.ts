@@ -52,4 +52,25 @@ export const demoProjects = [
   },
 ] as const;
 
-export type DemoProject = (typeof demoProjects)[number];
+export const projectCatalog = [
+  ...demoProjects,
+  {
+    slug: "campaign-launch-kit",
+    category: "Marketing & CRM",
+    title: "Campaign Launch Kit",
+    summary: "A campaign landing page that routes enquiries into a shared follow-up queue.",
+    challenge: "A marketing team needs to track which campaigns generate enquiries and give sales enough context to follow up quickly.",
+    approach: "The landing page records the campaign source when a visitor submits an enquiry. The workspace groups incoming leads by campaign and shows who owns each follow-up.",
+    features: ["Campaign landing page and enquiry form", "Lead source and campaign tracking", "Follow-up queue with lead ownership"],
+    preview: {
+      label: "Campaign activity",
+      stats: [["Visits", "820"], ["Enquiries", "34"], ["In review", "8"]],
+      activity: "4 new leads awaiting follow-up",
+      bars: ["h-[30%]", "h-[49%]", "h-[40%]", "h-[62%]", "h-[74%]", "h-[91%]", "h-[70%]", "h-[88%]"],
+      panel: "from-[#674455] to-[#322134]",
+      barColor: "bg-[#e7bb86]",
+    },
+  },
+] as const;
+
+export type DemoProject = (typeof projectCatalog)[number];

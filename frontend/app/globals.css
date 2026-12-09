@@ -70,6 +70,8 @@
     @apply text-(length:--font-label) font-bold whitespace-nowrap text-ink cursor-pointer;
   }
   .button:hover, .group:hover .button { @apply border-[#bd946f] bg-[#f0d4b1] text-ink; }
+  .button-translucent { @apply border-[#b494805c] bg-[#ead1ab0c] text-on-dark; }
+  .button-translucent:hover { @apply border-[#b494808c] bg-[#ead1ab20] text-on-dark; }
   .actions > .button { @apply px-7.5; }
   .hero {
     @apply relative overflow-hidden text-on-dark;

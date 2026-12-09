@@ -6,17 +6,17 @@ import Chevron from "../../chevron";
 import PageHero from "../../page-hero";
 import ProjectCta from "../../project-cta";
 import SiteHeader from "../../site-header";
-import { demoProjects } from "../demo-projects";
+import { projectCatalog } from "../demo-projects";
 import ProjectPreview from "../project-preview";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return demoProjects.map(({ slug }) => ({ slug }));
+  return projectCatalog.map(({ slug }) => ({ slug }));
 }
 
 function findProject(slug: string) {
-  const project = demoProjects.find((entry) => entry.slug === slug);
+  const project = projectCatalog.find((entry) => entry.slug === slug);
   if (!project) notFound();
   return project;
 }

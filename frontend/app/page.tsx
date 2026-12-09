@@ -25,7 +25,7 @@ export default function Home() {
               <p>Custom software, business systems and AI automation built around how your team works.</p>
               <div className="actions">
                 <Link className="button" href="/contact">START A PROJECT</Link>
-                <Link className="button border-[#b494805c] bg-[#ead1ab0c] text-on-dark hover:border-[#b494808c] hover:bg-[#ead1ab20] hover:text-on-dark" href="/projects">
+                <Link className="button button-translucent" href="/projects">
                   VIEW OUR WORK
                 </Link>
               </div>

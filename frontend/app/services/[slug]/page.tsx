@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Chevron from "../../chevron";
 import PageHero from "../../page-hero";
 import ProjectCta from "../../project-cta";
+import { projectCatalog } from "../../projects/demo-projects";
 import SiteHeader from "../../site-header";
 import { serviceCatalog } from "../service-details";
 
@@ -39,7 +40,8 @@ export default function ServiceDetailPage({ params }: DetailPageProps) {
 }
 
 async function ServiceDetail({ params }: DetailPageProps) {
-  const { title, summary, introduction, deliverables } = findService((await params).slug);
+  const { title, summary, introduction, deliverables, relatedProjects } = findService((await params).slug);
+  const projects = projectCatalog.filter(({ slug }) => relatedProjects.some((relatedSlug) => relatedSlug === slug));
 
   return (
     <>
@@ -53,6 +55,22 @@ async function ServiceDetail({ params }: DetailPageProps) {
             <li key={heading} className="rounded-xl border border-line bg-surface p-5">
               <h3 className="text-(length:--font-item-title) text-accent">{heading}</h3>
               <p className="mt-2 leading-relaxed text-muted">{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="shell mt-[clamp(24px,4vw,42px)] border-t border-line pt-5" aria-labelledby="related-projects">
+        <h2 id="related-projects" className="text-[clamp(1.4rem,2.8vw,2rem)] leading-tight">Related Projects</h2>
+        <ul className="mt-3 grid gap-3 min-[650px]:grid-cols-2">
+          {projects.map(({ slug, title: projectTitle, category }) => (
+            <li key={slug}>
+              <Link className="group flex min-h-17 h-full items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 hover:border-[#c39c80]" href={`/projects/${slug}`}>
+                <div>
+                  <p className="text-xs font-semibold text-accent">Demo Project · {category}</p>
+                  <h3 className="mt-1 text-base leading-snug text-ink">{projectTitle}</h3>
+                </div>
+                <span className="text-accent" aria-hidden="true"><Chevron /></span>
+              </Link>
             </li>
           ))}
         </ul>
