@@ -55,15 +55,15 @@ export default function ContactForm({ email }: { email?: string }) {
           </div>
         </div>
         <label className="project-field-wide">Message <span className="required-mark" aria-hidden="true">*</span><textarea name="message" rows={3} maxLength={1500} placeholder="Tell us about your project, goals and expected timeline." required /></label>
-        <button type="submit" className="button primary project-field-wide">Send Message</button>
+        <button type="submit" className="button project-field-wide">Send Message</button>
       </form>
       <p className="project-form-status" role="status">{status}</p>
       {draft && (
         <div className="project-draft">
           <label>Enquiry draft<textarea value={draft} rows={5} readOnly /></label>
           <div className="project-draft-actions">
-            {email && <a className="button primary" href={`mailto:${email}?subject=Soft%20Hill%20Technology%20project%20enquiry&body=${encodeURIComponent(draft)}`}>Open email app</a>}
-            <button type="button" className="button project-copy" onClick={copyDraft}>Copy enquiry</button>
+            {email && <a className="button" href={`mailto:${email}?subject=Soft%20Hill%20Technology%20project%20enquiry&body=${encodeURIComponent(draft)}`}>Open email app</a>}
+            <button type="button" className="button" onClick={copyDraft}>Copy enquiry</button>
           </div>
         </div>
       )}

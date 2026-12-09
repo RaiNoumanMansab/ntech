@@ -1,7 +1,6 @@
 import PageHero from "../page-hero";
 import SiteHeader from "../site-header";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { siWhatsapp } from "simple-icons";
 import ContactForm from "./contact-form";
 import ContactArtwork from "./contact-artwork";
@@ -73,12 +72,6 @@ export default function ContactPage() {
           </dl>
         </div>
       </main>
-      <footer>
-        <div className="shell footer-layout">
-          <nav aria-label="Footer navigation"><Link href="/#about">About</Link><Link href="/services">Solutions</Link><Link href="/industries">Industries</Link></nav>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </footer>
     </>
   );
 }

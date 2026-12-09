@@ -1,3 +1,5 @@
+import Chevron from "./chevron";
+
 export const services = [
   ["〈/〉", "SaaS Solutions", "Build web applications, customer portals and e-commerce platforms around your business workflows."],
   ["✧", "AI Software Development", "Build AI-powered tools that help teams find information and handle complex tasks."],
@@ -16,7 +18,7 @@ export function ServiceCards({ items, heading: Heading = "h3" }: { items: readon
     <div className="service-cards">
       {items.map(([symbol, title, description]) => (
         <article className="service-card" key={title}>
-          <span className="service-card-icon" aria-hidden="true">{symbol}</span>
+          <span className="service-card-icon" aria-hidden="true">{symbol === "↗" ? <Chevron direction="up-right" /> : symbol}</span>
           <Heading className="service-card-title">{title}</Heading>
           <p>{description}</p>
         </article>

@@ -12,7 +12,7 @@ export default function PageHero({ label, children, description, action }: {
         <p className="eyebrow eyebrow-raised">{label}</p>
         <h1>{children}</h1>
         <p className="page-hero-description">{description}</p>
-        {action && <a className="button primary" href={action.href}>{action.label}</a>}
+        {action && <a className="button" href={action.href}>{action.label}</a>}
       </div>
     </header>
   );

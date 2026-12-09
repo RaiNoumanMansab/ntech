@@ -1,11 +1,13 @@
 import SiteHeader from "./site-header";
 import Image from "next/image";
 import Link from "next/link";
+import Chevron from "./chevron";
 import HeroArt from "./hero-art";
 import HeroHover from "./hero-hover";
 import { caseStudies, certifications, clients, testimonials } from "./home-content";
 import { industries } from "./industry-catalog";
 import ProcessTimeline from "./process-timeline";
+import ProjectCta from "./project-cta";
 import { ServiceCards, services } from "./service-cards";
 import TechShowcase from "./tech-showcase";
 
@@ -21,7 +23,12 @@ export default function Home() {
               <p className="eyebrow eyebrow-raised">Software Engineering &amp; Automation</p>
               <h1>Software Built Around <em>Your Business.</em></h1>
               <p>Custom software, business systems and AI automation built around how your team works.</p>
-              <div className="actions"><Link className="button primary" href="/contact">START A PROJECT</Link><a className="button secondary" href="#platforms">VIEW OUR WORK</a></div>
+              <div className="actions">
+                <Link className="button" href="/contact">START A PROJECT</Link>
+                <Link className="button border-[#b494805c] bg-[#ead1ab0c] text-on-dark hover:border-[#b494808c] hover:bg-[#ead1ab20] hover:text-on-dark" href="/projects">
+                  VIEW OUR WORK
+                </Link>
+              </div>
             </div>
             <HeroArt />
           </div>
@@ -61,8 +68,8 @@ export default function Home() {
           <div className="shell">
             <div className="center"><p className="eyebrow eyebrow-raised">Our Services</p><h2>What we can build for you</h2></div>
             <ServiceCards items={services.slice(0, 3)} />
-            <div className="services-actions">
-              <Link href="/services" className="button primary">Explore More Services</Link>
+            <div className="mt-6 flex justify-center">
+              <Link href="/services" className="button">Explore More Services</Link>
             </div>
           </div>
         </section>
@@ -91,6 +98,9 @@ export default function Home() {
               <div className="product-row"><span>Dispatch queue</span><span>8 orders ready to ship</span></div>
               <figcaption>Illustrative dashboard with sample data</figcaption>
             </figure>}
+            <div className="mt-6 flex justify-center">
+              <Link className="button" href="/projects">Explore Projects <Chevron /></Link>
+            </div>
           </div>
         </section>
 
@@ -123,8 +133,8 @@ export default function Home() {
                 </li>
               ))}
               <li>
-                <Link className="industry-tile industry-more" href="/industries">
-                  <span className="icon" aria-hidden="true">+</span>
+                <Link className="button industry-tile w-full" href="/industries">
+                  <span className="text-xl leading-none" aria-hidden="true">+</span>
                   <span>View More<span className="sr-only"> Industries</span></span>
                 </Link>
               </li>
@@ -132,28 +142,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          className="shell my-[clamp(22px,4vw,46px)] rounded-2xl border border-line bg-surface bg-[radial-gradient(circle,#895d4626_1px,transparent_1.5px),radial-gradient(ellipse_at_top,#f4e2c9,transparent_74%)] bg-size-[24px_24px,100%_100%] px-5 py-[clamp(24px,3.5vw,48px)] text-center text-ink"
-          id="contact"
-          aria-labelledby="contact-title"
-        >
-          <h2 className="text-(length:--font-section-title)" id="contact-title">
-            Ready to <em className="text-accent not-italic">start a project?</em>
-          </h2>
-          <p className="mx-auto mt-3 max-w-[55ch] leading-relaxed text-muted">
-            Tell us what you want to build, who will use it, and what you’d like it to achieve.
-          </p>
-          <div className="mx-auto mt-5 grid max-w-100 gap-2.5 min-[400px]:grid-cols-2">
-            <Link className="button primary min-h-11" href="/contact#project-form">
-              Start a Project
-            </Link>
-            <Link className="button min-h-11 border-accent/45 bg-surface text-accent hover:border-accent hover:bg-paper" href="/contact">
-              Contact Us
-            </Link>
-          </div>
-        </section>
+        <ProjectCta />
       </main>
-      <footer><div className="shell footer-layout"><nav aria-label="Footer navigation"><a href="#about">About</a><a href="#services">Solutions</a><Link href="/contact">Contact</Link></nav><a href="#top">Back to top ↑</a></div></footer>
     </>
   );
 }

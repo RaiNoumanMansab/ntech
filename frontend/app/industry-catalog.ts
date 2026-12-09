@@ -17,3 +17,7 @@ export const industries = [
   ["✈", "Travel & Tourism", "Reservations, itineraries and customer communications"],
   ["◇", "Insurance Platforms", "Policy administration, claims intake and status tracking"],
 ] as const;
+
+export function industryAnchor(title: string) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}

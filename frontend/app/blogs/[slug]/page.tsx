@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import Chevron from "../../chevron";
 import SiteHeader from "../../site-header";
 import { posts } from "../posts";
 
@@ -40,8 +41,8 @@ async function ArticleContent({ params }: ArticleProps) {
     <article>
       <header className="blog-hero">
         <div className="shell hero-frame blog-article-heading">
-          <Link className="blog-link" href="/blogs"><span aria-hidden="true">←</span> All articles</Link>
-          <p className="blog-label">{post.category}</p>
+          <Link className="blog-link" href="/blogs"><Chevron direction="left" /> All articles</Link>
+          <p className="eyebrow eyebrow-raised">{post.category}</p>
           <h1>{post.title}</h1>
           <p>{post.summary}</p>
         </div>
@@ -50,7 +51,7 @@ async function ArticleContent({ params }: ArticleProps) {
         {post.sections.map(([heading, body]) => (
           <section key={heading}><h2>{heading}</h2><p>{body}</p></section>
         ))}
-        <Link className="button primary" href="/contact">Discuss your project</Link>
+        <Link className="button" href="/contact">Discuss your project</Link>
       </div>
     </article>
   );
