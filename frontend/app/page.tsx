@@ -2,6 +2,7 @@ import SiteHeader from "./site-header";
 import Image from "next/image";
 import Link from "next/link";
 import Chevron from "./chevron";
+import FaqSection from "./faq-section";
 import HeroArt from "./hero-art";
 import HeroHover from "./hero-hover";
 import { caseStudies, certifications, clients, testimonials } from "./home-content";
@@ -142,6 +143,7 @@ export default function Home() {
           </div>
         </section>
 
+        <FaqSection />
         <ProjectCta />
       </main>
     </>

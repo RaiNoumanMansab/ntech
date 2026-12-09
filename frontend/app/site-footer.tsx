@@ -12,6 +12,7 @@ const footerGroups = [
       { text: "About Us", href: "/#about" },
       { text: "Projects", href: "/projects" },
       { text: "Blogs", href: "/blogs" },
+      { text: "FAQs", href: "/#faq" },
       { text: "Contact Us", href: "/contact" },
     ],
   },
