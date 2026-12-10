@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
-export default function SiteHeader({ page }: { page: "home" | "contact" | "blogs" | "article" | "services" | "service-detail" | "projects" | "project-detail" }) {
+export default function SiteHeader({ page }: { page: "home" | "about" | "contact" | "blogs" | "article" | "services" | "service-detail" | "projects" | "project-detail" }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const isHome = page === "home";
@@ -28,6 +28,7 @@ export default function SiteHeader({ page }: { page: "home" | "contact" | "blogs
         </button>
         <nav id="main-navigation" aria-label="Main navigation" data-open={open}>
           <Link href={isHome ? "#top" : "/"} data-active={isHome} aria-current={isHome ? "page" : undefined} onClick={() => setOpen(false)}>Home</Link>
+          <Link href="/about" data-active={page === "about"} aria-current={page === "about" ? "page" : undefined} onClick={() => setOpen(false)}>About Us</Link>
           <Link href="/services" data-active={page === "services" || page === "service-detail"} aria-current={page === "services" ? "page" : undefined} onClick={() => setOpen(false)}>Services</Link>
           <Link href="/projects" data-active={page === "projects" || page === "project-detail"} aria-current={page === "projects" ? "page" : undefined} onClick={() => setOpen(false)}>Projects</Link>
           <Link href="/blogs" data-active={page === "blogs" || page === "article"} aria-current={page === "blogs" ? "page" : undefined} onClick={() => setOpen(false)}>Blogs</Link>

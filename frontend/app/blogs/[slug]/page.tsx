@@ -2,19 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import PageSkeleton from "../../page-skeleton";
 import Chevron from "../../chevron";
 import SiteHeader from "../../site-header";
-import { posts } from "../posts";
+import { getSiteContent } from "../../site-content";
+import BlogCover from "../blog-cover";
 
 type ArticleProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return posts.map(({ slug }) => ({ slug }));
-}
-
 export async function generateMetadata({ params }: ArticleProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = posts.find((entry) => entry.slug === slug);
+  const post = (await getSiteContent("blogs"))?.find((entry) => entry.slug === slug);
   if (!post) notFound();
   return { title: post.title, description: post.summary };
 }
@@ -24,7 +22,7 @@ export default function ArticlePage({ params }: ArticleProps) {
     <>
       <SiteHeader page="article" />
       <main>
-        <Suspense fallback={<p className="shell blog-article-heading" role="status">Loading article…</p>}>
+        <Suspense fallback={<PageSkeleton layout="detail" />}>
           <ArticleContent params={params} />
         </Suspense>
       </main>
@@ -34,7 +32,7 @@ export default function ArticlePage({ params }: ArticleProps) {
 
 async function ArticleContent({ params }: ArticleProps) {
   const { slug } = await params;
-  const post = posts.find((entry) => entry.slug === slug);
+  const post = (await getSiteContent("blogs"))?.find((entry) => entry.slug === slug);
   if (!post) notFound();
 
   return (
@@ -48,6 +46,7 @@ async function ArticleContent({ params }: ArticleProps) {
         </div>
       </header>
       <div className="shell blog-article-body">
+        {post.photo && <BlogCover src={post.photo} />}
         {post.sections.map(([heading, body]) => (
           <section key={heading}><h2>{heading}</h2><p>{body}</p></section>
         ))}

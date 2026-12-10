@@ -1,0 +1,68 @@
+:root {
+  color: #251c26;
+  background: #faf6ef;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #663953; }
+header { background: #251827; color: #fffaf3; }
+.shell { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.header-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-block: 12px; }
+.admin-nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.admin-nav a { color: #efd3a5; }
+.brand { color: #fffaf3; text-decoration: none; font-weight: 700; }
+.brand span { margin-left: 6px; color: #efd3a5; }
+main { padding-block: 28px; }
+h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.15; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: 1.15rem; }
+.panel { background: #fffaf3; border: 1px solid #e3d7cb; border-radius: 14px; padding: clamp(14px, 3vw, 24px); min-width: 0; }
+.login { max-width: 28rem; margin: 1rem auto; }
+.stack { display: grid; gap: 12px; }
+fieldset { min-inline-size: 0; border: 1px solid #e3d7cb; border-radius: 8px; padding: 12px; }
+label { display: grid; gap: 5px; font-weight: 600; }
+input, select, textarea { width: 100%; min-height: 40px; border: 1px solid #d4bda9; border-radius: 7px; padding: 8px 10px; background: #fff; color: inherit; font: inherit; }
+textarea { resize: vertical; }
+button, .action { display: inline-flex; align-items: center; width: fit-content; min-height: 38px; border: 1px solid #d3ad87; border-radius: 8px; padding-inline: 14px; background: #f7e4ca; color: #251c26; font: 650 .9rem system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+button:hover, .action:hover { background: #f0d4b1; }
+.heading-row { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 10px; }
+.editor { max-width: 50rem; }
+.dashboard-heading { margin-bottom: 24px; }
+.dashboard-section-title { margin-bottom: 12px; }
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; }
+.dashboard-card { display: flex; flex-direction: column; align-items: start; }
+.dashboard-card h3 { font-size: 1.1rem; margin: 0; }
+.dashboard-card p, .dashboard-messages p { color: #60525c; margin: 6px 0 14px; }
+.dashboard-card .action { margin-top: auto; }
+.dashboard-messages { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.dashboard-messages p { margin-bottom: 0; }
+.editor-options { border: 1px solid #e3d7cb; border-radius: 8px; padding: 10px 12px; }
+.editor-options summary { cursor: pointer; font-weight: 600; }
+.editor-options > .stack { padding-top: 12px; }
+.editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 8px; }
+.secondary-action { background: #fffaf3; }
+.checkbox { display: flex; align-items: center; gap: 8px; }
+.checkbox input { width: auto; min-height: auto; }
+:focus-visible { outline: 2px solid #9c684c; outline-offset: 3px; }
+.notice { color: #8e303b; }
+.filters, .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 12px; }
+.filters a, .pagination a { text-decoration: none; border-radius: 8px; padding: 5px 10px; }
+.filters a[aria-current], .pagination a { background: #f3e4d3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e3d7cb; }
+th { color: #60525c; font-size: .85rem; }
+td { overflow-wrap: anywhere; }
+td:last-child { white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.badge { display: inline-block; font-size: .8rem; white-space: nowrap; padding: 2px 8px; border-radius: 999px; }
+.badge.new { color: #61401f; background: #f7e4ca; }
+.badge.in_progress { color: #56334b; background: #ecdee8; }
+.badge.closed { color: #244f37; background: #e0ede3; }
+.detail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; }
+.back { display: inline-block; margin-bottom: 10px; }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; }
+dl { margin: 0; }
+dt { font-weight: 600; }
+dd { margin: 0 0 10px; overflow-wrap: anywhere; }
+@media (max-width: 620px) { .detail { grid-template-columns: 1fr; } }

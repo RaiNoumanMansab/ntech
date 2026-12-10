@@ -426,9 +426,6 @@
   .project-phone select { @apply px-1.5 [font-size:var(--font-label)]; }
   .project-form-panel textarea { @apply leading-[1.35] resize-y; }
   .project-form-panel button { @apply cursor-pointer; }
-  .project-form-status:not(:empty) { @apply mt-3 text-muted [font-size:var(--font-label)]; }
-  .project-draft { @apply mt-3; }
-  .project-draft-actions { @apply flex flex-wrap gap-2 mt-2.5; }
   @media (prefers-reduced-motion: no-preference) {
     .contact-page > .project-form-panel, .contact-details > div {
       @apply animate-contact-enter;

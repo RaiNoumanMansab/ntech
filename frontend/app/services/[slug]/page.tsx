@@ -2,27 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import PageSkeleton from "../../page-skeleton";
 import Chevron from "../../chevron";
 import PageHero from "../../page-hero";
 import ProjectCta from "../../project-cta";
+import { listPublishedProjects } from "../../projects/published-projects";
 import { projectCatalog } from "../../projects/demo-projects";
 import SiteHeader from "../../site-header";
-import { serviceCatalog } from "../service-details";
+import { getSiteContent } from "../../site-content";
 
 type DetailPageProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return serviceCatalog.map(({ slug }) => ({ slug }));
-}
-
-function findService(slug: string) {
-  const service = serviceCatalog.find((entry) => entry.slug === slug);
+async function findService(slug: string) {
+  const service = (await getSiteContent("services"))?.find((entry) => entry.slug === slug);
   if (!service) notFound();
   return service;
 }
 
 export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
-  const service = findService((await params).slug);
+  const service = await findService((await params).slug);
   return { title: service.title, description: service.summary };
 }
 
@@ -31,17 +29,22 @@ export default function ServiceDetailPage({ params }: DetailPageProps) {
     <>
       <SiteHeader page="service-detail" />
       <main>
-        <Suspense fallback={<p role="status" className="shell py-12">Loading service…</p>}>
+        <Suspense fallback={<PageSkeleton layout="detail" />}>
           <ServiceDetail params={params} />
         </Suspense>
+        <ProjectCta />
       </main>
     </>
   );
 }
 
 async function ServiceDetail({ params }: DetailPageProps) {
-  const { title, summary, introduction, deliverables, relatedProjects } = findService((await params).slug);
-  const projects = projectCatalog.filter(({ slug }) => relatedProjects.some((relatedSlug) => relatedSlug === slug));
+  const { title, summary, introduction, deliverables, relatedProjects } = await findService((await params).slug);
+  const catalog = [...projectCatalog, ...await listPublishedProjects()];
+  const projects = relatedProjects.flatMap((slug) => {
+    const project = catalog.find((entry) => entry.slug === slug);
+    return project ? [project] : [];
+  });
 
   return (
     <>
@@ -75,7 +78,6 @@ async function ServiceDetail({ params }: DetailPageProps) {
           ))}
         </ul>
       </section>
-      <ProjectCta />
     </>
   );
 }

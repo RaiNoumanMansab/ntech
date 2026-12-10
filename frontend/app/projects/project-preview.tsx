@@ -1,6 +1,35 @@
+import Image from "next/image";
 import type { DemoProject } from "./demo-projects";
+import type { ProjectSummary } from "./published-projects";
 
-export default function ProjectPreview({ project, compact = false }: { project: DemoProject; compact?: boolean }) {
+export default function ProjectPreview({ project, compact = false, imageSizes }: {
+  project: DemoProject | ProjectSummary;
+  compact?: boolean;
+  imageSizes?: string;
+}) {
+  if (!("preview" in project)) {
+    if (project.cover_image) {
+      return (
+        <div className="relative aspect-[8/5] w-full overflow-hidden bg-night">
+          <Image
+            src={project.cover_image}
+            alt={`${project.title} cover`}
+            fill
+            unoptimized={project.cover_image.startsWith("/api/media/")}
+            sizes={imageSizes ?? (compact ? "(min-width: 950px) 33vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 65vw, 100vw")}
+            className="object-cover object-top"
+          />
+        </div>
+      );
+    }
+    return (
+      <div className="grid min-h-35 content-end gap-2 bg-linear-to-br from-[#5b3954] to-night p-5 text-on-dark sm:p-7" aria-hidden="true">
+        <div className="h-px w-9 bg-champagne" />
+        <p className="text-xs font-semibold tracking-wide text-champagne uppercase">{project.category}</p>
+        <p className="text-[clamp(1.2rem,3vw,2rem)] leading-tight font-semibold">{project.title}</p>
+      </div>
+    );
+  }
   const { preview } = project;
   const { label, stats, activity, panel } = preview;
 
