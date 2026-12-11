@@ -2,16 +2,13 @@ import { Suspense } from "react";
 import PageSkeleton from "../page-skeleton";
 import PageHero from "../page-hero";
 import SiteHeader from "../site-header";
-import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import { siWhatsapp } from "simple-icons";
 import ContactForm from "./contact-form";
 import { getSiteContent } from "../site-content";
 import ContactArtwork from "./contact-artwork";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Talk to Soft Hill Technology about your software or automation project.",
-};
+export const metadata = pageMetadata("/contact", "Contact Us", "Talk to Soft Hill Technology about your software or automation project.");
 
 function formatPhone(number: string) {
   return number.replace(/^\+92[\s()-]*(\d{3})[\s()-]*(\d{7})$/, "+92 ($1) $2");

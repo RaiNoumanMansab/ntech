@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
   const { slug } = await params;
   const post = (await getSiteContent("blogs"))?.find((entry) => entry.slug === slug);
   if (!post) notFound();
-  return { title: post.title, description: post.summary };
+  return pageMetadata(`/blogs/${encodeURIComponent(post.slug)}`, post.title, post.summary, "article");
 }
 
 export default function ArticlePage({ params }: ArticleProps) {

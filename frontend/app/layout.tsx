@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Roboto } from "next/font/google";
 import SiteFooter from "./site-footer";
+import { homeTitle, siteDescription, siteName, siteUrl } from "./seo";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -15,11 +16,12 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: {
-    default: "Soft Hill Technology | Software Design & Development",
-    template: "%s | Soft Hill Technology",
+    default: homeTitle,
+    template: `%s | ${siteName}`,
   },
-  description: "Soft Hill Technology builds custom software, web and mobile apps, business systems and integrations.",
+  description: siteDescription,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Image from "next/image";
 import { Suspense } from "react";
 import { siInstagram } from "simple-icons";
@@ -9,10 +9,7 @@ import SiteHeader from "../site-header";
 import TechShowcase from "../tech-showcase";
 import TeamReveal from "./team-reveal";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: "Meet the team at Soft Hill Technology.",
-};
+export const metadata = pageMetadata("/about", "About Us", "Meet the team at Soft Hill Technology.");
 
 const teamGrid = "mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4";
 const teamCard = "flex min-w-0 flex-col items-center overflow-hidden rounded-3xl border border-line bg-surface text-center";

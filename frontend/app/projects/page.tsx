@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import { Suspense } from "react";
 import PageSkeleton from "../page-skeleton";
 import PageHero from "../page-hero";
@@ -8,10 +8,7 @@ import { demoProjects } from "./demo-projects";
 import ProjectCards from "./project-cards";
 import { listPublishedProjects, type ProjectSummary } from "./published-projects";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Explore Soft Hill Technology’s demo projects for retail, field operations and AI-assisted support.",
-};
+export const metadata = pageMetadata("/projects", "Projects", "Explore Soft Hill Technology’s demo projects for retail, field operations and AI-assisted support.");
 
 export default function ProjectsPage() {
   return (

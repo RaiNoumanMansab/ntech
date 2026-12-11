@@ -14,8 +14,11 @@ import ProjectCta from "./project-cta";
 import ProjectPreview from "./projects/project-preview";
 import { listPublishedProjects } from "./projects/published-projects";
 import { ServiceCards } from "./service-cards";
+import { homeTitle, pageMetadata, siteDescription } from "./seo";
 import { getSiteContent } from "./site-content";
 import TechShowcase from "./tech-showcase";
+
+export const metadata = { ...pageMetadata("/", homeTitle, siteDescription), title: { absolute: homeTitle } };
 
 export default function Home() {
   return (

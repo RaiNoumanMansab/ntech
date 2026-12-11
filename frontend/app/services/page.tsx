@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import PageSkeleton from "../page-skeleton";
-import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Link from "next/link";
 import CardAction from "../card-action";
 import Chevron from "../chevron";
@@ -9,10 +9,7 @@ import ProjectCta from "../project-cta";
 import SiteHeader from "../site-header";
 import { getSiteContent } from "../site-content";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Explore software development, AI automation, integrations and digital services from Soft Hill Technology.",
-};
+export const metadata = pageMetadata("/services", "Services", "Explore software development, AI automation, integrations and digital services from Soft Hill Technology.");
 
 export default function ServicesPage() {
   return (

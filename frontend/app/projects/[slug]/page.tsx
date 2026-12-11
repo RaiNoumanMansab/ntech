@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -25,7 +26,7 @@ async function findProject(slug: string) {
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const project = await findProject((await params).slug);
-  return { title: project.title, description: project.summary };
+  return pageMetadata(`/projects/${encodeURIComponent(project.slug)}`, project.title, project.summary);
 }
 
 export default function ProjectPage({ params }: ProjectPageProps) {

@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Link from "next/link";
 import Chevron from "../chevron";
 import { industries, industryAnchor } from "../industry-catalog";
 import PageHero from "../page-hero";
 
-export const metadata: Metadata = {
-  title: "Industries",
-  description: "Explore sectors Soft Hill Technology supports with custom software and automation.",
-};
+export const metadata = pageMetadata("/industries", "Industries", "Explore sectors Soft Hill Technology supports with custom software and automation.");
 
 export default function IndustriesPage() {
   return (

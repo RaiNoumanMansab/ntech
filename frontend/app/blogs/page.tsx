@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import PageSkeleton from "../page-skeleton";
-import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Link from "next/link";
 import Chevron from "../chevron";
 import PageHero from "../page-hero";
@@ -8,10 +8,7 @@ import SiteHeader from "../site-header";
 import { getSiteContent } from "../site-content";
 import BlogCover from "./blog-cover";
 
-export const metadata: Metadata = {
-  title: "Blogs",
-  description: "Practical articles from Soft Hill Technology on business software, automation, and product design.",
-};
+export const metadata = pageMetadata("/blogs", "Blogs", "Practical articles from Soft Hill Technology on business software, automation, and product design.");
 
 export default function BlogsPage() {
   return (

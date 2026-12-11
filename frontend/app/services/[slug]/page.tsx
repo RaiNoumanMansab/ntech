@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -21,7 +22,7 @@ async function findService(slug: string) {
 
 export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
   const service = await findService((await params).slug);
-  return { title: service.title, description: service.summary };
+  return pageMetadata(`/services/${encodeURIComponent(service.slug)}`, service.title, service.summary);
 }
 
 export default function ServiceDetailPage({ params }: DetailPageProps) {
