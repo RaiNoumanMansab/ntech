@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { io } from "next/cache";
+import { getBackendUrl } from "./backend-url";
 
 type CatalogEntry = { slug: string; title: string; summary: string };
 type TextPairs = [heading: string, body: string][];
@@ -25,7 +26,7 @@ export type AboutProfile = {
 type Content = { services: Service[]; blogs: Post[]; contact: Contact; about: AboutProfile[] };
 
 export const getSiteContent = cache(async function getSiteContent<Key extends keyof Content>(section: Key): Promise<Content[Key] | null> {
-  const backend = process.env.BACKEND_URL;
+  const backend = getBackendUrl();
   if (!backend) return null;
 
   try {

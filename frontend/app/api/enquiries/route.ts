@@ -1,3 +1,5 @@
+import { getBackendUrl } from "../../backend-url";
+
 const maxBytes = 16_384;
 
 export async function POST(request: Request) {
@@ -8,8 +10,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid enquiry." }, { status: 415 });
   }
 
-  const backendUrl = process.env.BACKEND_URL;
-  const token = process.env.ENQUIRY_API_TOKEN;
+  const backendUrl = getBackendUrl();
+  const token = process.env.ENQUIRY_API_TOKEN?.trim();
   if (!backendUrl || !token) return unavailable();
 
   try {

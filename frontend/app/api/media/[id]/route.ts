@@ -1,3 +1,5 @@
+import { getBackendUrl } from "../../../backend-url";
+
 const photoIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export async function GET(_request: Request, { params }: RouteContext<"/api/media/[id]">) {
@@ -5,7 +7,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/medi
   if (!photoIdPattern.test(id)) return new Response(null, { status: 404 });
 
   try {
-    const backend = process.env.BACKEND_URL;
+    const backend = getBackendUrl();
     if (!backend) return new Response(null, { status: 503 });
     const response = await fetch(new URL(`/api/media/${id}`, backend), {
       cache: "no-store",

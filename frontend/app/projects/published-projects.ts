@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { io } from "next/cache";
+import { getBackendUrl } from "../backend-url";
 
 export type ProjectSummary = {
   slug: string;
@@ -18,7 +19,7 @@ export type PublishedProject = ProjectSummary & {
 };
 
 async function readProjects<T>(path: string): Promise<T | null> {
-  const backend = process.env.BACKEND_URL;
+  const backend = getBackendUrl();
   if (!backend) return null;
   try {
     await io();

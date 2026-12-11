@@ -1,3 +1,5 @@
+import { getBackendUrl } from "../backend-url";
+
 const noStore = { "Cache-Control": "no-store" };
 
 export function unavailableJson(message: string) {
@@ -5,8 +7,13 @@ export function unavailableJson(message: string) {
 }
 
 export async function proxyBackendGet(path: string, errorMessage: string) {
-  const backend = process.env.BACKEND_URL;
-  if (!backend) return unavailableJson(errorMessage);
+  if (!process.env.BACKEND_URL?.trim()) {
+    return unavailableJson(`${errorMessage} (BACKEND_URL is not configured.)`);
+  }
+  const backend = getBackendUrl();
+  if (!backend) {
+    return unavailableJson(`${errorMessage} (BACKEND_URL is invalid.)`);
+  }
 
   try {
     const response = await fetch(new URL(path, backend), {
@@ -17,7 +24,11 @@ export async function proxyBackendGet(path: string, errorMessage: string) {
     if (!contentType.includes("application/json")) return unavailableJson(errorMessage);
     const data = await response.json();
     return Response.json(data, { status: response.status, headers: noStore });
-  } catch {
-    return unavailableJson(errorMessage);
+  } catch (error) {
+    const code = error && typeof error === "object" && "cause" in error && error.cause && typeof error.cause === "object" && "code" in error.cause
+      ? String(error.cause.code)
+      : error instanceof Error ? error.name : "UNKNOWN";
+    console.error("Backend proxy error:", path, code);
+    return unavailableJson(`${errorMessage} (${code})`);
   }
 }
