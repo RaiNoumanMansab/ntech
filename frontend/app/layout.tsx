@@ -28,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${poppins.variable} ${roboto.variable} h-full antialiased`}
     >
       <body id="top" className="min-h-full flex flex-col">

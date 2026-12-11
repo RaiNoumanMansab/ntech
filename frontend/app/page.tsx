@@ -87,16 +87,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section dark-band" id="platforms" aria-labelledby="featured-work-heading">
-          <div className="mx-auto w-[calc(100%-2rem)] max-w-360 sm:w-[calc(100%-5rem)]">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mb-8">
-              <div>
-                <p className="eyebrow eyebrow-raised">Featured work</p>
-                <h2 id="featured-work-heading" className="mt-2 text-(length:--font-section-title)">Recent Projects</h2>
-              </div>
-              <Link className="button gap-2" href="/projects">Explore Projects <Chevron /></Link>
+        <section className="section dark-band relative isolate overflow-hidden py-8 sm:py-10" id="platforms" aria-label="Featured work">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#efd3a508_1px,transparent_1px),linear-gradient(to_bottom,#efd3a508_1px,transparent_1px)] bg-size-[44px_44px] mask-[radial-gradient(ellipse_75%_65%_at_50%_40%,#000,transparent)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-1/4 -z-10 size-72 rounded-full bg-[#8f5568]/20 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 left-1/5 -z-10 size-64 rounded-full bg-[#b88255]/14 blur-3xl" />
+          <div className="shell">
+            <div className="center mb-6">
+              <p className="eyebrow eyebrow-raised">Featured work</p>
             </div>
             <FeaturedProjects />
+            <div className="mt-6 flex justify-center">
+              <Link className="button gap-2" href="/projects">Explore Projects <Chevron /></Link>
+            </div>
           </div>
         </section>
 

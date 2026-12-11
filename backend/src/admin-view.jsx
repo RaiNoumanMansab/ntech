@@ -9,7 +9,13 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeStyle: "short",
 });
 
-function AdminLayout({ title, signedIn, children }) {
+function AdminLayout({ title, signedIn, activePath = "", children }) {
+  const navItems = [
+    ["/admin", "Dashboard"],
+    ["/admin/enquiries", "Messages"],
+    ["/admin/projects", "Projects"],
+    ...Object.entries(contentSections).map(([section, label]) => [`/admin/content/${section}`, label]),
+  ];
   return (
     <html lang="en">
       <head>
@@ -23,18 +29,28 @@ function AdminLayout({ title, signedIn, children }) {
       <body>
         <header>
           <div className="shell header-row">
-            <a className="brand" href="/admin">Soft Hill <span>Admin</span></a>
+            <a className="brand" href="/admin">
+              <span className="brand-mark" aria-hidden="true">S</span>
+              <span className="brand-text">Soft Hill</span>
+              <span className="brand-tag">Admin</span>
+            </a>
             {signedIn && (
               <>
                 <nav className="admin-nav" aria-label="Admin sections">
-                  <a href="/admin">Dashboard</a>
-                  <a href="/admin/enquiries">Messages</a>
-                  <a href="/admin/projects">Projects</a>
-                  {Object.entries(contentSections).map(([section, label]) => (
-                    <a key={section} href={`/admin/content/${section}`}>{label}</a>
+                  {navItems.map(([href, label]) => (
+                    <a key={href} href={href} aria-current={href === activePath ? "page" : undefined}>{label}</a>
                   ))}
                 </nav>
-                <form method="post" action="/admin/logout"><button type="submit">Sign out</button></form>
+                <form method="post" action="/admin/logout">
+                  <button type="submit" className="signout-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                      <polyline points="16 17 21 12 16 7" />
+                      <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Sign out
+                  </button>
+                </form>
               </>
             )}
           </div>
@@ -45,8 +61,8 @@ function AdminLayout({ title, signedIn, children }) {
   );
 }
 
-function renderPage(title, content, signedIn = false) {
-  const markup = renderToStaticMarkup(<AdminLayout title={title} signedIn={signedIn}>{content}</AdminLayout>);
+function renderPage(title, content, signedIn = false, activePath = "") {
+  const markup = renderToStaticMarkup(<AdminLayout title={title} signedIn={signedIn} activePath={activePath}>{content}</AdminLayout>);
   return markup.startsWith("<!DOCTYPE") ? markup : `<!doctype html>${markup}`;
 }
 
@@ -74,7 +90,7 @@ export function dashboardView() {
       <div><h2>Messages</h2><p>Read messages sent through the Contact Us form.</p></div>
       <a className="action" href="/admin/enquiries">Open inbox</a>
     </section>
-  </>, true);
+  </>, true, "/admin");
 }
 
 export function contentList(section, entries, saved) {
@@ -96,7 +112,7 @@ export function contentList(section, entries, saved) {
         })}</tbody>
       </table></div> : <p>No entries yet.</p>}
     </section>
-  ), true);
+  ), true, base);
 }
 
 function ContentBlock({ heading = "", body = "", service }) {
@@ -155,7 +171,7 @@ export function contentEntryEditor(section, entry = {}, existing = false, error 
         </div>
       </form>
     </section>
-  ), true);
+  ), true, "/admin/content/" + section);
 }
 
 function aboutEntryEditor(entry, existing, error) {
@@ -175,7 +191,7 @@ function aboutEntryEditor(entry, existing, error) {
       <label className="checkbox"><input type="checkbox" name="published" value="yes" defaultChecked={entry.published ?? true} /> Show on website</label>
       <button type="submit">Save profile</button>
     </form>
-  </section>, true);
+  </section>, true, "/admin/content/about");
 }
 
 export function contentEntryView(section, entry) {
@@ -195,16 +211,17 @@ export function contentEntryView(section, entry) {
     {entry.linkedin && <p><a href={entry.linkedin}>LinkedIn profile</a></p>}
     {(entry.sections || entry.deliverables || []).map(([heading, body], index) => <div key={index}><h2>{heading}</h2><p>{body}</p></div>)}
     <p><a href={url + "/edit"}>Edit</a>{" · "}<a href={url + "/delete"}>Delete</a></p>
-  </section>, true);
+  </section>, true, base);
 }
 
 export function confirmContentRemoval(title, message, back) {
+  const active = back.startsWith("/admin/content/contact") ? "/admin/content/contact" : back.split("/entry/")[0];
   return renderPage(title, <section className="panel stack">
     <h1>{title}</h1>
     <p>{message}</p>
     <form method="post"><button type="submit">Confirm</button></form>
     <a href={back}>Cancel</a>
-  </section>, true);
+  </section>, true, active);
 }
 
 export function contactEditor(contact, error = "", saved = false) {
@@ -219,7 +236,7 @@ export function contactEditor(contact, error = "", saved = false) {
       <button type="submit">Save contact details</button>
     </form>
     {Object.values(contact).some(Boolean) && <a href="/admin/content/contact/clear">Clear contact details</a>}
-  </section>, true);
+  </section>, true, "/admin/content/contact");
 }
 
 export function loginView(error = "") {
@@ -275,7 +292,7 @@ export function inboxView({ enquiries, hasNext, status, page }) {
         </nav>
       )}
     </>
-  ), true);
+  ), true, "/admin/enquiries");
 }
 
 export function enquiryView(enquiry) {
@@ -304,7 +321,7 @@ export function enquiryView(enquiry) {
         </aside>
       </div>
     </>
-  ), true);
+  ), true, "/admin/enquiries");
 }
 
 export function errorView(message) {
@@ -344,7 +361,7 @@ export function projectsView(projects) {
         ) : <p>No projects have been added yet.</p>}
       </section>
     </>
-  ), true);
+  ), true, "/admin/projects");
 }
 
 export function projectEditor(project = null, error = "") {
@@ -377,5 +394,5 @@ export function projectEditor(project = null, error = "") {
         <button type="submit">Save project</button>
       </form>
     </>
-  ), true);
+  ), true, "/admin/projects");
 }
