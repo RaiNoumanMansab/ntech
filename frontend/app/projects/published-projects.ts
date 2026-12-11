@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { io } from "next/cache";
 
 export type ProjectSummary = {
   slug: string;
@@ -20,6 +21,7 @@ async function readProjects<T>(path: string): Promise<T | null> {
   const backend = process.env.BACKEND_URL;
   if (!backend) return null;
   try {
+    await io();
     const response = await fetch(new URL(path, backend), {
       cache: "no-store",
       signal: AbortSignal.timeout(5000),

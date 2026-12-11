@@ -3,7 +3,7 @@ import { HttpError } from "./http.js";
 import { slugFromTitle } from "./slug.js";
 import { changeImage } from "./media.js";
 
-export const contentSections = { services: "Services", blogs: "Blogs", contact: "Contact Us", team: "Team" };
+export const contentSections = { services: "Services", blogs: "Blogs", contact: "Contact Us", about: "About Us" };
 export const contactLabels = {
   email: "Email", phone: "Phone", whatsapp: "WhatsApp number", address: "Address",
   hours: "Working hours", facebook: "Facebook URL", instagram: "Instagram URL", x: "X URL",
@@ -16,9 +16,15 @@ const value = (form, key) => {
 };
 
 export async function getSiteContent(section, publicOnly = false) {
-  const { rows: [row] } = await db.query(
+  let { rows: [row] } = await db.query(
     "SELECT content FROM soft_hill.site_content WHERE section = $1", [section],
   );
+  // Fallback if migration 009_about_section.sql has not run yet on an existing database.
+  if (!row && section === "about") {
+    ({ rows: [row] } = await db.query(
+      "SELECT content FROM soft_hill.site_content WHERE section = 'team'",
+    ));
+  }
   if (!row) throw new HttpError(404, "Content section not found.");
   if (publicOnly && section !== "contact") return row.content.filter((entry) => entry.published !== false);
   return row.content;
@@ -31,7 +37,7 @@ export async function getContentEntry(section, slug) {
 }
 
 export function readContentEntry(section, form, existingSlug) {
-  if (section === "team") {
+  if (section === "about") {
     const title = value(form, "title");
     return {
       slug: existingSlug || slugFromTitle(title), title,
@@ -80,7 +86,7 @@ async function changeEntries(section, change) {
 
 function validateContentEntry(section, entry) {
   if (!isSlug(entry.slug)) throw new HttpError(400, "Use a name or title that can form a page address.");
-  if (section === "team") {
+  if (section === "about") {
     const url = URL.parse(entry.linkedin);
     if (!entry.title || entry.title.length > 100 || entry.role.length > 100 || entry.linkedin.length > 250 ||
       url?.origin !== "https://www.linkedin.com" || url.username || url.password ||
@@ -124,7 +130,7 @@ export async function saveContentEntry(section, entry, existingSlug, upload) {
     const index = entries.findIndex((item) => item.slug === entry.slug);
     if (existingSlug && index < 0) throw new HttpError(404, "Entry not found.");
     if (!existingSlug && index >= 0) throw new HttpError(409, "That slug is already in use.");
-    if (section === "team" || section === "blogs") {
+    if (section === "about" || section === "blogs") {
       entry.photo = await changeImage(client, entries[index]?.photo, upload);
     }
     if (existingSlug) entries[index] = entry;
@@ -137,7 +143,7 @@ export async function deleteContentEntry(section, slug) {
   await changeEntries(section, async (entries, client) => {
     const remaining = entries.filter((entry) => entry.slug !== slug);
     if (remaining.length === entries.length) throw new HttpError(404, "Entry not found.");
-    if (section === "team" || section === "blogs") {
+    if (section === "about" || section === "blogs") {
       await changeImage(client, entries.find((entry) => entry.slug === slug)?.photo, { removePhoto: true });
     }
     return remaining;

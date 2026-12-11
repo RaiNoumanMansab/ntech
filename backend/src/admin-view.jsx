@@ -56,7 +56,7 @@ export function dashboardView() {
     ["Blogs", "Write new articles and edit existing ones.", "/admin/content/blogs", "Manage blogs"],
     ["Projects", "Update your portfolio and project covers.", "/admin/projects", "Manage projects"],
     ["Contact Us", "Change your phone, email or WhatsApp details.", "/admin/content/contact", "Edit contact details"],
-    ["Team", "Update the profiles on your About Us page.", "/admin/content/team", "Manage team"],
+    ["About Us", "Update the profiles on your About Us page.", "/admin/content/about", "Manage about"],
   ];
   return renderPage("Dashboard", <>
     <div className="dashboard-heading"><h1>Dashboard</h1></div>
@@ -83,7 +83,7 @@ export function contentList(section, entries, saved) {
     <section className="panel stack">
       <h1>{contentSections[section]}</h1>
       {saved && <p role="status">Changes saved. Published entries appear on the website.</p>}
-      <a className="action" href={base + "/new"}>{section === "team" ? "Add team member" : section === "services" ? "Add service" : "Add article"}</a>
+      <a className="action" href={base + "/new"}>{section === "about" ? "Add profile" : section === "services" ? "Add service" : "Add article"}</a>
       {entries.length ? <div className="table-wrap"><table>
         <thead><tr><th>Title</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody>{entries.map((entry) => {
@@ -116,7 +116,7 @@ function ImageUploadFields({ existing, label = "Cover image" }) {
 }
 
 export function contentEntryEditor(section, entry = {}, existing = false, error = "") {
-  if (section === "team") return teamMemberEditor(entry, existing, error);
+  if (section === "about") return aboutEntryEditor(entry, existing, error);
   const service = section === "services";
   const blocks = (service ? entry.deliverables : entry.sections) || [];
   return renderPage(existing ? "Edit entry" : "Add entry", (
@@ -158,10 +158,10 @@ export function contentEntryEditor(section, entry = {}, existing = false, error 
   ), true);
 }
 
-function teamMemberEditor(entry, existing, error) {
-  const heading = existing ? "Edit team member" : "Add team member";
+function aboutEntryEditor(entry, existing, error) {
+  const heading = existing ? "Edit about profile" : "Add about profile";
   return renderPage(heading, <section className="panel stack editor">
-    <a href="/admin/content/team">Back to Team</a>
+    <a href="/admin/content/about">Back to About Us</a>
     <h1>{heading}</h1>
     {error && <p role="alert" className="notice">{error}</p>}
     <form className="stack" method="post" encType="multipart/form-data">
@@ -173,7 +173,7 @@ function teamMemberEditor(entry, existing, error) {
       <label>Public email (optional)<input name="email" type="email" maxLength={254} defaultValue={entry.email} /></label>
       <label>Instagram profile (optional)<input name="instagram" type="url" maxLength={250} placeholder="https://www.instagram.com/name" defaultValue={entry.instagram} /></label>
       <label className="checkbox"><input type="checkbox" name="published" value="yes" defaultChecked={entry.published ?? true} /> Show on website</label>
-      <button type="submit">Save team member</button>
+      <button type="submit">Save profile</button>
     </form>
   </section>, true);
 }

@@ -40,7 +40,7 @@ async function serve(request, response, url) {
     return json(response, 200, { status: "ok" });
   }
   if (method === "GET" && pathname === "/api/projects") return json(response, 200, await listProjects(true));
-  const publicContent = /^\/api\/(services|blogs|contact|team)$/.exec(pathname);
+  const publicContent = /^\/api\/(services|blogs|contact|about)$/.exec(pathname);
   if (method === "GET" && publicContent) return json(response, 200, await getSiteContent(publicContent[1], true));
   if (method === "GET" && mediaId(pathname)) {
     const image = await getPublicImage(pathname);
@@ -87,7 +87,7 @@ async function serve(request, response, url) {
     }
   }
   if (!await readSession(request)) return redirect(response, "/admin/login");
-  const contentRoute = /^\/admin\/content\/(services|blogs|team)(?:\/(new)|\/entry\/([a-z0-9-]{1,80})(?:\/(edit|delete))?)?$/.exec(pathname);
+  const contentRoute = /^\/admin\/content\/(services|blogs|about)(?:\/(new)|\/entry\/([a-z0-9-]{1,80})(?:\/(edit|delete))?)?$/.exec(pathname);
   if (contentRoute) {
     const [, section, creating, slug, action] = contentRoute;
     const base = "/admin/content/" + section;
@@ -104,13 +104,13 @@ async function serve(request, response, url) {
       return redirect(response, base + "?saved");
     }
     if (method === "POST" && (creating || action === "edit")) {
-      const takesImage = section === "team" || section === "blogs";
+      const takesImage = section === "about" || section === "blogs";
       const form = takesImage
         ? await readMultipart(request, maxUploadBytes + 1_048_576)
         : new URLSearchParams(await readBody(request, "application/x-www-form-urlencoded", 1_048_576));
       const entry = readContentEntry(section, form, slug);
       try {
-        const photo = takesImage ? await readImageUpload(form, section === "team") : undefined;
+        const photo = takesImage ? await readImageUpload(form, section === "about") : undefined;
         await saveContentEntry(section, entry, slug, photo);
         return redirect(response, base + "?saved");
       } catch (error) {

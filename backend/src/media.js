@@ -52,7 +52,7 @@ export async function getPublicImage(path) {
        OR EXISTS (
          SELECT 1 FROM soft_hill.site_content AS section
          CROSS JOIN LATERAL jsonb_array_elements(
-           CASE WHEN section.section IN ('team', 'blogs') THEN section.content ELSE '[]'::jsonb END
+           CASE WHEN section.section IN ('about', 'team', 'blogs') THEN section.content ELSE '[]'::jsonb END
          ) AS entry
          WHERE entry->>'photo' = $2 AND entry->'published' IS DISTINCT FROM 'false'::jsonb
        )
