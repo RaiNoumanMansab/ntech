@@ -9,7 +9,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/medi
     if (!backend) return new Response(null, { status: 503 });
     const response = await fetch(new URL(`/api/media/${id}`, backend), {
       cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(25_000),
     });
     if (response.status === 404) return new Response(null, { status: 404 });
     if (!response.ok || response.headers.get("content-type") !== "image/webp") {

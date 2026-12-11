@@ -11,7 +11,7 @@ export const db = new pg.Pool({
   connectionString: databaseUrl.toString(),
   ssl: isLocal && !ca ? false : { ca, rejectUnauthorized: true },
   max: 5,
-  connectionTimeoutMillis: 5000,
+  connectionTimeoutMillis: 15000,
   statement_timeout: 10000,
 });
 

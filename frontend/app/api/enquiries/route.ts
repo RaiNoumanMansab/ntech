@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: body.subarray(0, length),
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(25_000),
     });
     if (result.status === 201) return Response.json({ received: true }, { status: 201 });
     if ([400, 413, 429].includes(result.status)) return Response.json(await result.json(), { status: result.status });

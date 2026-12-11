@@ -32,7 +32,7 @@ export const getSiteContent = cache(async function getSiteContent<Key extends ke
     await io();
     const response = await fetch(new URL(`/api/${section}`, backend), {
       cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(25_000),
     });
     return response.ok ? await response.json() as Content[Key] : null;
   } catch {

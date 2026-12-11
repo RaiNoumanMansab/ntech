@@ -24,7 +24,7 @@ async function readProjects<T>(path: string): Promise<T | null> {
     await io();
     const response = await fetch(new URL(path, backend), {
       cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(25_000),
     });
     if (!response.ok) return null;
     return await response.json() as T;

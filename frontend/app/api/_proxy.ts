@@ -11,7 +11,7 @@ export async function proxyBackendGet(path: string, errorMessage: string) {
   try {
     const response = await fetch(new URL(path, backend), {
       cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(25_000),
     });
     const contentType = response.headers.get("content-type") || "";
     if (!contentType.includes("application/json")) return unavailableJson(errorMessage);
