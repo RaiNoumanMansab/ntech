@@ -92,7 +92,7 @@ export default function ContactForm() {
         </button>
       </form>
       {notice && createPortal(
-        <div className={`fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex items-start gap-3 rounded-xl border bg-surface p-3.5 text-ink shadow-lg sm:right-5 sm:left-auto sm:w-96 ${notice.kind === "success" ? "border-emerald-800/30" : "border-rose-800/30"}`}>
+        <div className={`fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-50 flex w-96 max-w-[calc(100%-2rem)] items-start gap-3 rounded-xl border bg-surface p-3.5 text-ink shadow-lg ${notice.kind === "success" ? "border-emerald-800/30" : "border-rose-800/30"}`}>
           <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-lg font-bold ${notice.kind === "success" ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900"}`}>
             {notice.kind === "success" ? "✓" : "!"}
           </span>

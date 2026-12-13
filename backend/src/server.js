@@ -4,9 +4,9 @@ import { timingSafeEqual } from "node:crypto";
 import { db } from "./db.js";
 import { createSession, readSession, revokeSession, verifyAdmin } from "./auth.js";
 import { confirmContentRemoval, contactEditor, contentEntryEditor, contentEntryView, contentList, dashboardView, enquiryView, errorView, inboxView, loginView, projectEditor, projectsView } from "./admin-view.jsx";
-import { getEnquiry, listEnquiries, saveEnquiry, statuses, updateStatus } from "./enquiries.js";
+import { deleteEnquiry, enquiryNotifications, getEnquiry, listEnquiries, saveEnquiry, statuses, updateStatus } from "./enquiries.js";
 import { createRateLimiter, html, HttpError, json, readBody, readMultipart, redirect } from "./http.js";
-import { getProject, listProjects, saveProject } from "./projects.js";
+import { deleteProject, getProject, listProjects, saveProject } from "./projects.js";
 import { deleteContentEntry, getContentEntry, getSiteContent, readContentEntry, saveContact, saveContentEntry } from "./site-content.js";
 import { getPublicImage, maxUploadBytes, mediaId, readImageUpload } from "./media.js";
 
@@ -16,12 +16,13 @@ const adminOrigin = new URL(process.env.ADMIN_ORIGIN || `http://localhost:${port
 const apiToken = process.env.ENQUIRY_API_TOKEN;
 if (!apiToken || apiToken.length < 32) throw new Error("ENQUIRY_API_TOKEN must have at least 32 characters");
 const adminStyles = await readFile(new URL("./admin.css", import.meta.url), "utf8");
+const adminLogo = await readFile(new URL("./admin-logo.webp", import.meta.url));
 const contentFieldsScript = await readFile(new URL("./content-fields.js", import.meta.url), "utf8");
 const limitLogin = createRateLimiter(10, 15 * 60_000);
 const limitEnquiries = createRateLimiter(90, 60_000);
 const headers = {
   "Cache-Control": "no-store",
-  "Content-Security-Policy": "default-src 'none'; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  "Content-Security-Policy": "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   "Referrer-Policy": "same-origin",
   "X-Content-Type-Options": "nosniff",
 };
@@ -70,6 +71,10 @@ async function serve(request, response, url) {
     response.writeHead(200, { "Content-Type": "text/css; charset=utf-8" });
     return response.end(adminStyles);
   }
+  if (pathname === "/admin/logo.webp" && method === "GET") {
+    response.writeHead(200, { "Content-Type": "image/webp", "Content-Length": adminLogo.length });
+    return response.end(adminLogo);
+  }
   if (pathname === "/" && method === "GET") return redirect(response, "/admin");
   if (pathname !== "/admin" && !pathname.startsWith("/admin/")) throw new HttpError(404, "Page not found.");
   if (method === "POST" && request.headers.origin !== adminOrigin) throw new HttpError(403, "Request origin not allowed.");
@@ -87,13 +92,22 @@ async function serve(request, response, url) {
     }
   }
   if (!await readSession(request)) return redirect(response, "/admin/login");
+  if (pathname === "/admin/enquiries/notifications" && method === "GET") {
+    const after = searchParams.get("after") || "0";
+    if (!/^\d{1,18}$/.test(after)) throw new HttpError(400, "Invalid message cursor.");
+    return json(response, 200, await enquiryNotifications(after));
+  }
+  const query = (searchParams.get("q") || "").trim().slice(0, 120);
+  const keyword = query.toLowerCase();
+  const matchesSearch = (entry) => [entry.title, entry.category, entry.role, entry.summary]
+    .join(" ").toLowerCase().includes(keyword);
   const contentRoute = /^\/admin\/content\/(services|blogs|about)(?:\/(new)|\/entry\/([a-z0-9-]{1,80})(?:\/(edit|delete))?)?$/.exec(pathname);
   if (contentRoute) {
     const [, section, creating, slug, action] = contentRoute;
     const base = "/admin/content/" + section;
     if (method === "GET") {
       if (creating) return html(response, 200, contentEntryEditor(section));
-      if (!slug) return html(response, 200, contentList(section, await getSiteContent(section), searchParams.has("saved")));
+      if (!slug) return html(response, 200, contentList(section, (await getSiteContent(section)).filter(matchesSearch), searchParams.has("saved"), query));
       const entry = await getContentEntry(section, slug);
       if (action === "edit") return html(response, 200, contentEntryEditor(section, entry, true));
       if (action === "delete") return html(response, 200, confirmContentRemoval("Delete entry", entry.title + " will be removed from the website.", base + "/entry/" + slug));
@@ -151,19 +165,32 @@ async function serve(request, response, url) {
     const status = Object.hasOwn(statuses, requested) ? requested : "all";
     const requestedPage = Number(searchParams.get("page"));
     const page = Number.isSafeInteger(requestedPage) ? Math.max(1, Math.min(5000, requestedPage)) : 1;
-    return html(response, 200, inboxView({ ...await listEnquiries(status, page), status, page }));
+    return html(response, 200, inboxView({ ...await listEnquiries(status, page, query), status, page, query, deleted: searchParams.has("deleted") }));
   }
-  if (pathname === "/admin/projects" && method === "GET") return html(response, 200, projectsView(await listProjects()));
+  if (pathname === "/admin/projects" && method === "GET") return html(response, 200, projectsView((await listProjects()).filter(matchesSearch), searchParams.has("saved"), query, searchParams.has("deleted")));
+  const projectRemoval = /^\/admin\/projects\/([a-z0-9-]{1,80})\/delete$/.exec(pathname);
+  if (projectRemoval) {
+    const [, slug] = projectRemoval;
+    if (method === "GET") {
+      const project = await getProject(slug);
+      return html(response, 200, confirmContentRemoval("Delete project", `“${project.title}” will be permanently deleted.`, "/admin/projects"));
+    }
+    if (method === "POST") {
+      await deleteProject(slug);
+      return redirect(response, "/admin/projects?deleted");
+    }
+  }
   const projectEdit = /^\/admin\/projects\/([a-z0-9-]{1,80})\/edit$/.exec(pathname);
   if (pathname === "/admin/projects/new" || projectEdit) {
     const slug = projectEdit?.[1];
-    if (method === "GET") return html(response, 200, projectEditor(slug ? await getProject(slug) : null));
+    if (method === "GET") return html(response, 200, projectEditor(slug ? await getProject(slug) : null, "", searchParams.has("saved")));
     if (method === "POST") {
       const upload = await readMultipart(request, maxUploadBytes + 65_536);
       const form = new URLSearchParams([...upload].filter(([, value]) => typeof value === "string"));
       try {
         const saved = await saveProject(form, slug, await readImageUpload(upload));
-        return redirect(response, `/admin/projects/${saved}/edit`);
+        if (!slug && request.headers["x-admin-modal"] === "1") return redirect(response, "/admin/projects?saved");
+        return redirect(response, `/admin/projects/${saved}/edit?saved`);
       } catch (error) {
         if (!(error instanceof HttpError) || error.status === 404) throw error;
         const values = Object.fromEntries(form);
@@ -175,14 +202,22 @@ async function serve(request, response, url) {
     }
   }
 
-  const detail = /^\/admin\/enquiries\/([1-9]\d{0,14})(\/status)?$/.exec(pathname);
+  const detail = /^\/admin\/enquiries\/([1-9]\d{0,14})(?:\/(status|delete))?$/.exec(pathname);
   if (detail) {
     const [, id, action] = detail;
-    if (!action && method === "GET") return html(response, 200, enquiryView(await getEnquiry(id)));
-    if (action && method === "POST") {
+    if (!action && method === "GET") return html(response, 200, enquiryView(await getEnquiry(id), searchParams.has("saved")));
+    if (action === "delete" && method === "GET") {
+      const enquiry = await getEnquiry(id);
+      return html(response, 200, confirmContentRemoval("Delete message", `The message from ${enquiry.name} will be permanently deleted.`, "/admin/enquiries"));
+    }
+    if (action === "delete" && method === "POST") {
+      await deleteEnquiry(id);
+      return redirect(response, "/admin/enquiries?deleted");
+    }
+    if (action === "status" && method === "POST") {
       const form = new URLSearchParams(await readBody(request, "application/x-www-form-urlencoded"));
       await updateStatus(id, form.get("status"));
-      return redirect(response, `/admin/enquiries/${id}`);
+      return redirect(response, `/admin/enquiries/${id}?saved`);
     }
   }
   throw new HttpError(404, "Page not found.");

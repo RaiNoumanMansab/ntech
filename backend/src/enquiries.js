@@ -37,14 +37,31 @@ function field(value, max, label) {
   return value.trim();
 }
 
-export async function listEnquiries(status, page) {
+export async function enquiryNotifications(after) {
+  const { rows: [summary] } = await db.query(
+    `SELECT count(*) FILTER (WHERE status = 'new')::int AS unread,
+            count(*) FILTER (WHERE id > $1)::int AS received,
+            COALESCE(max(id), 0)::text AS "latestId"
+       FROM soft_hill.enquiries`,
+    [after],
+  );
+  return summary;
+}
+
+export async function listEnquiries(status, page, query = "") {
   const { rows } = await db.query(
     `SELECT id, name, email, status, created_at FROM soft_hill.enquiries
      WHERE ($1::text IS NULL OR status = $1)
+       AND ($4 = '' OR strpos(lower(concat_ws(' ', name, email, phone, message)), lower($4)) > 0)
      ORDER BY created_at DESC, id DESC LIMIT $2 OFFSET $3`,
-    [status === "all" ? null : status, pageSize + 1, (page - 1) * pageSize],
+    [status === "all" ? null : status, pageSize + 1, (page - 1) * pageSize, query],
   );
   return { enquiries: rows.slice(0, pageSize), hasNext: rows.length > pageSize };
+}
+
+export async function deleteEnquiry(id) {
+  const { rowCount } = await db.query("DELETE FROM soft_hill.enquiries WHERE id = $1", [id]);
+  if (!rowCount) throw new HttpError(404, "Message not found.");
 }
 
 export async function getEnquiry(id) {

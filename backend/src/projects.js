@@ -23,6 +23,24 @@ export async function getProject(slug, publishedOnly = false) {
   return project;
 }
 
+export async function deleteProject(slug) {
+  const client = await db.connect();
+  try {
+    await client.query("BEGIN");
+    const { rows: [project] } = await client.query(
+      "DELETE FROM soft_hill.projects WHERE slug = $1 RETURNING cover_image", [slug],
+    );
+    if (!project) throw new HttpError(404, "Project not found.");
+    await changeImage(client, project.cover_image, { removePhoto: true });
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => {});
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
 export async function saveProject(form, existingSlug, upload) {
   const slug = existingSlug || form.get("slug")?.trim() || slugFromTitle(form.get("title") || "");
   if (!slug || slug.length > 80 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || demoSlugs.has(slug)) {

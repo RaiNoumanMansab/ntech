@@ -6,14 +6,14 @@ import PageSkeleton from "./page-skeleton";
 import type { Contact, Service } from "./site-content";
 import { useApiData } from "./use-api-data";
 
-const socialIconClass = "button button-translucent size-8 min-h-0 p-0";
+const socialIconClass = "button button-translucent size-10 min-h-0 p-0";
 
 export function FooterLinks({ links }: { links: { text: string; href: string }[] }) {
   return (
-    <ul className="grid gap-2 leading-relaxed">
+    <ul className="grid gap-2 text-sm leading-relaxed min-[1120px]:text-base">
       {links.map(({ text, href }) => (
         <li key={href}>
-          <Link className="hover:text-champagne motion-safe:transition-colors" href={href}>{text}</Link>
+          <Link className="inline-block wrap-anywhere py-0.5 hover:text-champagne motion-safe:transition-colors" href={href}>{text}</Link>
         </li>
       ))}
     </ul>
@@ -70,7 +70,7 @@ export function FooterContact() {
           )}
         </li>
       </ul>
-      <address className="grid gap-2 text-sm leading-relaxed not-italic [&_a:hover]:text-champagne">
+      <address className="grid min-w-0 max-w-full gap-2 wrap-anywhere text-sm leading-relaxed not-italic [&_a:hover]:text-champagne">
         {email && <a className="wrap-anywhere" href={`mailto:${email}`}>{email}</a>}
         {phone && <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>}
         {address && <p>{address}</p>}
