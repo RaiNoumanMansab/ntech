@@ -23,6 +23,7 @@ function AdminLayout({ title, signedIn, activePath = "", children }) {
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="robots" content="noindex,nofollow" />
         <title>{`${title} · Soft Hill Admin`}</title>
+        <link rel="icon" href="/admin/favicon.png" type="image/png" sizes="64x64" />
         <link rel="stylesheet" href="/admin/style.css" />
         {signedIn && <script src="/admin/content-fields.js" defer />}
       </head>

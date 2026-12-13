@@ -17,6 +17,7 @@ const apiToken = process.env.ENQUIRY_API_TOKEN;
 if (!apiToken || apiToken.length < 32) throw new Error("ENQUIRY_API_TOKEN must have at least 32 characters");
 const adminStyles = await readFile(new URL("./admin.css", import.meta.url), "utf8");
 const adminLogo = await readFile(new URL("./admin-logo.webp", import.meta.url));
+const adminFavicon = await readFile(new URL("./admin-favicon.png", import.meta.url));
 const contentFieldsScript = await readFile(new URL("./content-fields.js", import.meta.url), "utf8");
 const limitLogin = createRateLimiter(10, 15 * 60_000);
 const limitEnquiries = createRateLimiter(90, 60_000);
@@ -74,6 +75,10 @@ async function serve(request, response, url) {
   if (pathname === "/admin/logo.webp" && method === "GET") {
     response.writeHead(200, { "Content-Type": "image/webp", "Content-Length": adminLogo.length });
     return response.end(adminLogo);
+  }
+  if (pathname === "/admin/favicon.png" && method === "GET") {
+    response.writeHead(200, { "Content-Type": "image/png", "Content-Length": adminFavicon.length });
+    return response.end(adminFavicon);
   }
   if (pathname === "/" && method === "GET") return redirect(response, "/admin");
   if (pathname !== "/admin" && !pathname.startsWith("/admin/")) throw new HttpError(404, "Page not found.");
