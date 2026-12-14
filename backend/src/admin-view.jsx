@@ -1,7 +1,10 @@
 import React from "react";
+import { readFile } from "node:fs/promises";
 import { renderToStaticMarkup } from "react-dom/server";
 import { statuses } from "./enquiries.js";
 import { contactLabels, contentSections } from "./site-content.js";
+
+export const adminStyles = (await readFile(new URL("./admin.css", import.meta.url), "utf8")).replace(/\r\n?/g, "\n");
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Karachi",
@@ -27,7 +30,9 @@ function AdminLayout({ title, signedIn, activePath = "", children }) {
           : "Sign in to the Soft Hill Technology administration panel."} />
         <title>{`${title} · Soft Hill Admin`}</title>
         <link rel="icon" href="/admin/favicon.png" type="image/png" sizes="64x64" />
-        <link rel="stylesheet" href="/admin/style.css" />
+        {signedIn
+          ? <link rel="stylesheet" href="/admin/style.css" />
+          : <style dangerouslySetInnerHTML={{ __html: adminStyles }} />}
         {signedIn && <script src="/admin/content-fields.js" defer />}
       </head>
       <body>

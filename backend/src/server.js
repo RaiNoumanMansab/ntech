@@ -1,9 +1,9 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { timingSafeEqual } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { db } from "./db.js";
 import { createSession, readSession, revokeSession, verifyAdmin } from "./auth.js";
-import { confirmContentRemoval, contactEditor, contentEntryEditor, contentEntryView, contentList, dashboardView, enquiryView, errorView, inboxView, loginView, projectEditor, projectsView } from "./admin-view.jsx";
+import { adminStyles, confirmContentRemoval, contactEditor, contentEntryEditor, contentEntryView, contentList, dashboardView, enquiryView, errorView, inboxView, loginView, projectEditor, projectsView } from "./admin-view.jsx";
 import { deleteEnquiry, enquiryNotifications, getEnquiry, listEnquiries, saveEnquiry, statuses, updateStatus } from "./enquiries.js";
 import { createRateLimiter, html, HttpError, json, readBody, readMultipart, redirect } from "./http.js";
 import { deleteProject, getProject, listProjects, saveProject } from "./projects.js";
@@ -15,7 +15,7 @@ const host = process.env.HOST || "localhost";
 const adminOrigin = new URL(process.env.ADMIN_ORIGIN || `http://localhost:${port}`).origin;
 const apiToken = process.env.ENQUIRY_API_TOKEN;
 if (!apiToken || apiToken.length < 32) throw new Error("ENQUIRY_API_TOKEN must have at least 32 characters");
-const adminStyles = await readFile(new URL("./admin.css", import.meta.url), "utf8");
+const adminStyleHash = createHash("sha256").update(adminStyles).digest("base64");
 const adminLogo = await readFile(new URL("./admin-logo.webp", import.meta.url));
 const adminFavicon = await readFile(new URL("./admin-favicon.png", import.meta.url));
 const contentFieldsScript = await readFile(new URL("./content-fields.js", import.meta.url), "utf8");
@@ -23,7 +23,7 @@ const limitLogin = createRateLimiter(10, 15 * 60_000);
 const limitEnquiries = createRateLimiter(90, 60_000);
 const headers = {
   "Cache-Control": "no-store",
-  "Content-Security-Policy": "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  "Content-Security-Policy": `default-src 'none'; style-src 'self' 'sha256-${adminStyleHash}'; script-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
   "Referrer-Policy": "same-origin",
   "X-Content-Type-Options": "nosniff",
 };
