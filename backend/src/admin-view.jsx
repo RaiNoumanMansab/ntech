@@ -12,7 +12,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeStyle: "short",
 });
 
-function AdminLayout({ title, signedIn, activePath = "", children }) {
+function AdminLayout({ title, signedIn, activePath = "", indexable = false, children }) {
   const navItems = [
     ["/admin", "Dashboard"],
     ["/admin/enquiries", "Messages"],
@@ -24,7 +24,7 @@ function AdminLayout({ title, signedIn, activePath = "", children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <meta name="robots" content="noindex,nofollow" />
+        <meta name="robots" content={indexable ? "index,follow" : "noindex,nofollow"} />
         <meta name="description" content={signedIn
           ? "Manage Soft Hill Technology website content and contact enquiries."
           : "Sign in to the Soft Hill Technology administration panel."} />
@@ -98,8 +98,8 @@ function AdminLayout({ title, signedIn, activePath = "", children }) {
   );
 }
 
-function renderPage(title, content, signedIn = false, activePath = "") {
-  const markup = renderToStaticMarkup(<AdminLayout title={title} signedIn={signedIn} activePath={activePath}>{content}</AdminLayout>);
+function renderPage(title, content, signedIn = false, activePath = "", indexable = false) {
+  const markup = renderToStaticMarkup(<AdminLayout title={title} signedIn={signedIn} activePath={activePath} indexable={indexable}>{content}</AdminLayout>);
   return markup.startsWith("<!DOCTYPE") ? markup : `<!doctype html>${markup}`;
 }
 
@@ -358,7 +358,7 @@ export function loginView(error = "") {
         <button type="submit">Sign in</button>
       </form>
     </section>
-  ));
+  ), false, "", !error);
 }
 
 export function inboxView({ enquiries, hasNext, status, page, query = "", deleted = false }) {
