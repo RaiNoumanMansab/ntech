@@ -16,6 +16,7 @@ function AdminLayout({ title, signedIn, activePath = "", indexable = false, chil
   const navItems = [
     ["/admin", "Dashboard"],
     ["/admin/enquiries", "Messages"],
+    ["/admin/chats", "Chat History"],
     ["/admin/projects", "Projects"],
     ...Object.entries(contentSections).map(([section, label]) => [`/admin/content/${section}`, label]),
   ];
@@ -145,6 +146,30 @@ export function dashboardView() {
       ))}
     </div>
   </>, true, "/admin");
+}
+
+export function assistantHistoryView(exchanges, page, hasNext) {
+  return renderPage("Chat History", <>
+    <h1>Chat History</h1>
+    <section className="panel">
+      {exchanges.length ? <div className="table-wrap"><table>
+        <thead><tr><th>Conversation</th><th>Question</th><th>Assistant reply</th><th>Received</th></tr></thead>
+        <tbody>{exchanges.map((entry, index) => <tr key={index}>
+          <td>{entry.conversation_id}</td>
+          <td className="message">{entry.question}</td>
+          <td className="message">{entry.answer.text}{entry.answer.links.length > 0 && <ul>
+            {entry.answer.links.map(({ title, href }, linkIndex) => <li key={linkIndex}>{title} ({href})</li>)}
+          </ul>}</td>
+          <td>{dateFormat.format(entry.created_at)}</td>
+        </tr>)}</tbody>
+      </table></div> : <p>No assistant messages on this page.</p>}
+    </section>
+    {(page > 1 || hasNext) && <nav className="pagination" aria-label="Chat history pages">
+      {page > 1 && <a href={`?page=${page - 1}`}>Previous</a>}
+      <span>Page {page}</span>
+      {hasNext && <a href={`?page=${page + 1}`}>Next</a>}
+    </nav>}
+  </>, true, "/admin/chats");
 }
 
 function BackLink({ href, children, iconLabel }) {

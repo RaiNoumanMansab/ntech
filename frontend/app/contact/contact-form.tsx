@@ -16,7 +16,25 @@ export default function ContactForm() {
   const [notice, setNotice] = useState<Notification | null>(null);
   const [sending, setSending] = useState(false);
   const pending = useRef(false);
+  const messageField = useRef<HTMLTextAreaElement>(null);
   const lastRequest = useRef<{ body: string; id: string } | null>(null);
+
+  useEffect(() => {
+    function prefillMessage() {
+      if (window.location.pathname !== "/contact") return;
+      const textarea = messageField.current;
+      if (!textarea || textarea.value.trim()) return;
+      try {
+        const context = sessionStorage.getItem("soft-hill-enquiry-context");
+        if (context) textarea.value = context.slice(0, textarea.maxLength);
+      } catch {
+        // The visitor can still write their own message.
+      }
+    }
+    prefillMessage();
+    window.addEventListener("soft-hill-enquiry-context", prefillMessage);
+    return () => window.removeEventListener("soft-hill-enquiry-context", prefillMessage);
+  }, []);
 
   useEffect(() => {
     if (notice?.kind !== "success") return;
@@ -56,6 +74,7 @@ export default function ContactForm() {
       }
       setNotice({ kind: "success", message: "Thank you for getting in touch." });
       form.reset();
+      try { sessionStorage.removeItem("soft-hill-enquiry-context"); } catch {}
       lastRequest.current = null;
     } catch {
       setNotice({ kind: "error", message: "Unable to send your enquiry. Please try again." });
@@ -86,7 +105,7 @@ export default function ContactForm() {
             <input id="enquiry-phone" name="phone" type="tel" autoComplete="tel-national" placeholder="Phone number" maxLength={40} required />
           </div>
         </div>
-        <label className="project-field-wide">Message <span className="required-mark" aria-hidden="true">*</span><textarea name="message" rows={3} maxLength={1500} placeholder="Tell us about your project, goals and expected timeline." required /></label>
+        <label className="project-field-wide">Message <span className="required-mark" aria-hidden="true">*</span><textarea ref={messageField} name="message" rows={3} maxLength={1500} placeholder="Tell us about your project, goals and expected timeline." required /></label>
         <button type="submit" className="button project-field-wide disabled:opacity-60" disabled={sending}>
           {sending ? "Sending…" : "Send Message"}
         </button>

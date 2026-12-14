@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Roboto } from "next/font/google";
 import SiteFooter from "./site-footer";
+import SiteAssistant from "./site-assistant";
 import { homeTitle, siteDescription, siteName, siteUrl } from "./seo";
 import "./globals.css";
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body id="top" className="min-h-full flex flex-col">
         {children}
         <SiteFooter />
+        <SiteAssistant />
       </body>
     </html>
   );

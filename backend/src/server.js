@@ -9,6 +9,7 @@ import { createRateLimiter, html, HttpError, json, readBody, readMultipart, redi
 import { deleteProject, getProject, listProjects, saveProject } from "./projects.js";
 import { deleteContentEntry, getContentEntry, getSiteContent, readContentEntry, saveContact, saveContentEntry } from "./site-content.js";
 import { getPublicImage, maxUploadBytes, mediaId, readImageUpload } from "./media.js";
+import { assistantHistoryView } from "./admin-view.jsx";
 
 const port = Number(process.env.PORT || 4000);
 const host = process.env.HOST || "localhost";
@@ -21,6 +22,8 @@ const adminFavicon = await readFile(new URL("./admin-favicon.png", import.meta.u
 const contentFieldsScript = await readFile(new URL("./content-fields.js", import.meta.url), "utf8");
 const limitLogin = createRateLimiter(10, 15 * 60_000);
 const limitEnquiries = createRateLimiter(90, 60_000);
+const limitAssistant = createRateLimiter(240, 60_000);
+const uuid = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
 const headers = {
   "Cache-Control": "no-store",
   "Content-Security-Policy": `default-src 'none'; style-src 'self' 'sha256-${adminStyleHash}'; script-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
@@ -64,6 +67,28 @@ async function serve(request, response, url) {
     await saveEnquiry(input);
     return json(response, 201, { received: true });
   }
+  if (pathname === "/api/assistant" && method === "POST") {
+    if (!validApiToken(request)) throw new HttpError(401, "Unauthorized.");
+    limitAssistant(request.socket.remoteAddress);
+    const raw = await readBody(request, "application/json", 16_384);
+    let exchange;
+    try { exchange = JSON.parse(raw); } catch { throw new HttpError(400, "Invalid chat message."); }
+    const { id, conversationId, question, answer } = exchange ?? {};
+    if (typeof id !== "string" || !uuid.test(id) || typeof conversationId !== "string" || !uuid.test(conversationId) ||
+        typeof question !== "string" || !question.trim() || question.length > 300 || question.includes("\0") ||
+        typeof answer?.text !== "string" || answer.text.length > 2000 || answer.text.includes("\0") ||
+        !Array.isArray(answer.links) || answer.links.length > 8 ||
+        answer.links.some((link) => typeof link?.title !== "string" || typeof link.href !== "string" ||
+          !/^\/(services|projects|contact)(?:[\/#]|$)/.test(link.href) ||
+          link.title.length > 300 || link.href.length > 300 || /\u0000/.test(link.title + link.href))) {
+      throw new HttpError(400, "Invalid chat message.");
+    }
+    await db.query(
+      "INSERT INTO soft_hill.assistant_exchanges (id, conversation_id, question, answer) VALUES ($1, $2, $3, $4) ON CONFLICT (id) DO NOTHING",
+      [id, conversationId, question, { text: answer.text, links: answer.links.map(({ title, href }) => ({ title, href })) }],
+    );
+    return json(response, 201, { received: true });
+  }
   if (pathname === "/admin/content-fields.js" && method === "GET") {
     response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
     return response.end(contentFieldsScript);
@@ -97,6 +122,15 @@ async function serve(request, response, url) {
     }
   }
   if (!await readSession(request)) return redirect(response, "/admin/login");
+  if (pathname === "/admin/chats" && method === "GET") {
+    const requested = Number(searchParams.get("page"));
+    const page = Number.isSafeInteger(requested) && requested > 0 ? Math.min(requested, 100000) : 1;
+    const { rows } = await db.query(
+      "SELECT conversation_id, question, answer, created_at FROM soft_hill.assistant_exchanges ORDER BY created_at DESC, id DESC LIMIT 51 OFFSET $1",
+      [(page - 1) * 50],
+    );
+    return html(response, 200, assistantHistoryView(rows.slice(0, 50), page, rows.length > 50));
+  }
   if (pathname === "/admin/enquiries/notifications" && method === "GET") {
     const after = searchParams.get("after") || "0";
     if (!/^\d{1,18}$/.test(after)) throw new HttpError(400, "Invalid message cursor.");
