@@ -22,6 +22,9 @@ function AdminLayout({ title, signedIn, activePath = "", children }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="robots" content="noindex,nofollow" />
+        <meta name="description" content={signedIn
+          ? "Manage Soft Hill Technology website content and contact enquiries."
+          : "Sign in to the Soft Hill Technology administration panel."} />
         <title>{`${title} · Soft Hill Admin`}</title>
         <link rel="icon" href="/admin/favicon.png" type="image/png" sizes="64x64" />
         <link rel="stylesheet" href="/admin/style.css" />
